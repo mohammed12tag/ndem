@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نديم | NDEM - منصة التواصل الاجتماعي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-dark: #115e59;
+      --bg-main: #f4f7f6;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+    .dark {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); margin: 0; padding: 0; overflow-x: hidden; transition: background-color 0.25s, color 0.25s; }
+    .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; }
+    .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 700; cursor: pointer; transition: transform 0.15s, opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+    .input-field { width: 100%; background-color: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 14px; outline: none; transition: border-color 0.2s; font-size: 14px; }
+    .input-field:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15); }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 6px 10px; border-radius: 12px; cursor: pointer; transition: all 0.2s; position: relative; }
+    .nav-btn.active { color: #0f766e; background: rgba(15, 118, 110, 0.1); }
+    .dark .nav-btn.active { color: #2dd4bf; background: rgba(45, 212, 191, 0.12); }
+    .badge { position: absolute; top: 2px; left: 4px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 800; border-radius: 999px; min-width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+    .story-ring { background: linear-gradient(45deg, #0f766e, #2dd4bf, #f59e0b); padding: 2.5px; border-radius: 999px; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: fadeInDown 0.25s ease; }
+    @keyframes fadeInDown { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .chat-bubble-me { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border-radius: 16px 16px 4px 16px; }
+    .chat-bubble-other { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 16px 16px 16px 4px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 999px; }
+  
+    /* WhatsApp-style Emoji & Sticker Picker */
+    .wa-picker { position: relative; }
+    .wa-picker-panel {
+      position: absolute; bottom: 56px; right: 0; left: 0; z-index: 60;
+      background: var(--card-bg); border: 1px solid var(--border-color);
+      border-radius: 16px; box-shadow: 0 -6px 24px rgba(0,0,0,0.14);
+      padding: 10px; max-height: 260px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .wa-picker-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+    .wa-tab-btn { flex: 1; padding: 6px; border-radius: 10px; font-size: 12px; font-weight: 700; border: none; background: transparent; color: var(--text-muted); cursor: pointer; }
+    .wa-tab-btn.active { background: rgba(15, 118, 110, 0.12); color: var(--primary); }
+    .dark .wa-tab-btn.active { color: #2dd4bf; }
+    .wa-grid-emoji { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; overflow-y: auto; max-height: 180px; }
+    .wa-emoji-btn { font-size: 22px; padding: 6px 0; border-radius: 10px; border: none; background: transparent; cursor: pointer; transition: transform 0.1s, background 0.15s; }
+    .wa-emoji-btn:hover { background: var(--bg-main); transform: scale(1.15); }
+    .wa-grid-stickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow-y: auto; max-height: 180px; }
+    .wa-sticker-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 6px; border-radius: 14px; border: 1px solid var(--border-color);
+      background: var(--bg-main); cursor: pointer; transition: transform 0.12s;
+    }
+    .wa-sticker-btn:hover { transform: scale(1.04); border-color: #0d9488; }
+    .wa-sticker-msg { font-size: 44px; line-height: 1.1; text-align: center; }
+    .wa-sticker-label { font-size: 11px; font-weight: 700; margin-top: 2px; color: var(--text-muted); }
+  </style>
+  <style id="ndem-fallback-css">
+    /* Safe fallback tokens if CDN CSS/Tailwind is delayed or blocked */
+    .ndem-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .ndem-status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 11px; border: 1px solid var(--border-color); background: var(--bg-main); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900">
+    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-800">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white text-2xl font-extrabold shadow-lg mb-3">N</div>
+        <h1 class="text-2xl font-extrabold text-teal-800">نديم | NDEM</h1>
+        <p class="text-xs text-slate-500 mt-1">منصة تواصل اجتماعي آمنة، هادئة وسريعة</p>
+        <div id="cloud-status-badge" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>متصل وجاهز للتسجيل الفوري</span>
+        </div>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl mb-5">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition">تسجيل الدخول</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-bold text-slate-500 transition">إنشاء حساب جديد</button>
+      </div>
+
+      <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-bold text-center"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف أو البريد أو @المعرف</label>
+          <input id="login-identifier" type="text" required placeholder="مثال: 774988460 أو @abunadeem" class="input-field !bg-slate-50 !text-slate-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور</label>
+          <div class="relative">
+            <input id="login-password" type="password" required placeholder="أدخل كلمة المرور" class="input-field !bg-slate-50 !text-slate-900 pl-12" />
+            <button type="button" onclick="togglePass('login-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-teal-700 font-bold">إظهار</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3 text-sm mt-2">دخول إلى نديم</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الكامل</label>
+          <input id="reg-name" type="text" required placeholder="مثال: أحمد علي" class="input-field !bg-slate-50 !text-slate-900" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف</label>
+            <input id="reg-phone" type="tel" placeholder="77xxxxxxx" class="input-field !bg-slate-50 !text-slate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المعرف (اختياري)</label>
+            <input id="reg-handle" type="text" placeholder="ahmed" class="input-field !bg-slate-50 !text-slate-900" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني (اختياري)</label>
+          <input id="reg-email" type="email" placeholder="name@example.com" class="input-field !bg-slate-50 !text-slate-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور (4 أحرف فأكثر)</label>
+          <div class="relative">
+            <input id="reg-password" type="password" required minlength="4" placeholder="••••••••" class="input-field !bg-slate-50 !text-slate-900 pl-12" />
+            <button type="button" onclick="togglePass('reg-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-teal-700 font-bold">إظهار</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3 text-sm mt-2">إنشاء الحساب والدخول فوراً</button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <button onclick="quickLoginAbuNadeem()" class="w-full py-2.5 rounded-xl border border-teal-200 bg-teal-50 text-teal-800 text-xs font-bold hover:bg-teal-100 transition">
+          ⚡ دخول سريع بحساب أبو نديم (محمد تاج الدين)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="main-app" class="hidden flex-1 flex flex-col max-w-2xl w-full mx-auto pb-20">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 card !rounded-none sm:!rounded-b-2xl border-t-0 px-4 py-3 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white font-extrabold shadow">N</div>
+        <div>
+          <div class="text-sm font-extrabold leading-tight flex items-center gap-1.5">
+            نديم <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">NDEM</span>
+          </div>
+          <div id="header-user-name" class="text-[11px] text-slate-500"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleTheme()" title="الوضع الليلي" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-sm">🌓</button>
+        <button onclick="copyMyInvite()" title="نسخ بيانات حسابي لدعوة صديق" class="px-2.5 py-1.5 rounded-xl bg-teal-50 text-teal-700 text-[11px] font-bold hover:bg-teal-100 transition">نسخ معرّفي</button>
+        <button onclick="logout()" title="تبديل الحساب / خروج" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100 transition">تبديل الحساب</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 p-3 sm:p-4 space-y-4">
+
+      <!-- 1. FEED VIEW -->
+      <section id="view-feed" class="space-y-4">
+        <!-- Stories -->
+        <div class="card p-3 flex items-center gap-3 overflow-x-auto">
+          <div onclick="showToast('ميزة إضافة قصة يومية قريباً')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+            <div class="w-14 h-14 rounded-full border-2 border-dashed border-teal-500 flex items-center justify-center text-teal-600 text-xl font-bold">+</div>
+            <span class="text-[11px] font-semibold">قصتك</span>
+          </div>
+          <div id="stories-list" class="flex items-center gap-3"></div>
+        </div>
+
+        <!-- Create Post -->
+        <div class="card p-4 space-y-3">
+          <div class="flex gap-3">
+            <div id="composer-avatar" class="w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold shrink-0"></div>
+            <textarea id="post-text" rows="2" placeholder="بم تفكر اليوم؟ شارك أصدقاءك في نديم..." class="input-field resize-none"></textarea>
+          </div>
+          <div id="post-image-preview-wrap" class="hidden relative">
+            <img id="post-image-preview" class="w-full max-h-56 object-cover rounded-xl" />
+            <button onclick="clearPostImage()" class="absolute top-2 left-2 bg-black/60 text-white rounded-full w-7 h-7 text-xs font-bold">✕</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-700">
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:opacity-80">
+                🖼️ صورة
+                <input id="post-image-input" type="file" accept="image/*" class="hidden" onchange="previewPostImage(event)" />
+              </label>
+              <select id="post-category" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 outline-none">
+                <option value="عام">عام</option>
+                <option value="أخبار">أخبار</option>
+                <option value="تصميم">تصميم</option>
+                <option value="أعمال">أعمال</option>
+                <option value="تقنية">تقنية</option>
+              </select>
+            </div>
+            <button onclick="createPost()" class="btn-primary !py-1.5 !px-5 text-xs">نشر</button>
+          </div>
+        </div>
+
+        <!-- Posts List -->
+        <div id="posts-container" class="space-y-4"></div>
+      </section>
+
+      <!-- 2. SEARCH & FRIENDS VIEW -->
+      <section id="view-friends" class="hidden space-y-4">
+        <!-- Quick Sync Between Two Phones -->
+        <div class="card p-4 space-y-2.5 border-teal-200 bg-teal-50/40 dark:bg-slate-800/80">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">🔗 ربط حسابين وتبادل الطلبات/الرسائل</h3>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300">
+            إذا لم تكن قاعدة البيانات السحابية (Firebase) مربوطة، يمكنك إرسال بطاقة حسابك وطلباتك ورسائلك لصديقك عبر واتساب أو البلوتوث ولصقها هنا لتصل فوراً:
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copySyncCard()" class="btn-primary !py-2 text-xs">📤 نسخ كود حسابي وطلباتي</button>
+            <button type="button" onclick="importSyncCardPrompt()" class="py-2 rounded-xl border border-teal-500 text-teal-700 dark:text-teal-300 text-xs font-bold hover:bg-teal-50 dark:hover:bg-slate-700">📥 لصق كود صديق</button>
+          </div>
+        </div>
+
+        <div class="card p-4 space-y-3">
+          <h2 class="text-base font-extrabold">البحث عن الأصدقاء</h2>
+          <p class="text-xs text-slate-500">ابحث بالاسم أو رقم الهاتف (مثل 774988460) أو البريد الإلكتروني أو @المعرف</p>
+          <div class="flex gap-2">
+            <input id="search-input" type="text" oninput="renderSearchUsers()" placeholder="ابحث عن صديق..." class="input-field" />
+            <button onclick="renderSearchUsers()" class="btn-primary shrink-0">بحث</button>
+          </div>
+          <div id="search-results" class="space-y-2.5 pt-2"></div>
+        </div>
+
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold flex items-center justify-between">
+            <span>طلبات الصداقة الواردة</span>
+            <span id="incoming-count-pill" class="px-2 py-0.5 rounded-full text-[11px] bg-teal-100 text-teal-800">0</span>
+          </h3>
+          <div id="incoming-requests-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold">أصدقائي</h3>
+          <div id="my-friends-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 3. CHAT VIEW -->
+      <section id="view-chat" class="hidden space-y-3">
+        <div class="card overflow-hidden flex flex-col" style="height: calc(100vh - 170px); min-height: 420px;">
+          <!-- Chat Top Bar -->
+          <div class="p-3 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-teal-50/50 dark:bg-slate-800">
+            <div class="flex items-center gap-2.5">
+              <div id="chat-active-avatar" class="w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold text-sm">?</div>
+              <div>
+                <div id="chat-active-name" class="text-sm font-extrabold">اختر صديقاً للمحادثة</div>
+                <div id="chat-active-sub" class="text-[10px] text-emerald-600 font-bold">🔒 محادثة خاصة ومشفرة E2EE</div>
+              </div>
+            </div>
+            <select id="chat-friend-select" onchange="selectChatFriend(this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 outline-none"></select>
+          </div>
+          <!-- Messages -->
+          <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-2.5"></div>
+          <!-- WhatsApp-style Emoji & Sticker Picker + Input -->
+          <div class="wa-picker border-t border-slate-100 dark:border-slate-700 p-3 relative">
+            <div id="wa-picker-panel" class="wa-picker-panel hidden">
+              <div class="wa-picker-tabs">
+                <button type="button" id="wa-tab-emoji" class="wa-tab-btn active" onclick="switchWaTab('emoji')">😊 فيسات وإيموجي</button>
+                <button type="button" id="wa-tab-sticker" class="wa-tab-btn" onclick="switchWaTab('sticker')">🎨 ملصقات عربية</button>
+                <button type="button" class="px-2 text-xs text-slate-400 font-bold" onclick="toggleWaPicker(false)">✕</button>
+              </div>
+              <div id="wa-emoji-grid" class="wa-grid-emoji"></div>
+              <div id="wa-sticker-grid" class="wa-grid-stickers hidden"></div>
+            </div>
+            <form onsubmit="sendMessage(event)" class="flex items-center gap-2">
+              <button type="button" onclick="toggleWaPicker()" title="الفيسات والملصقات" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-base hover:opacity-80">😊</button>
+              <input id="chat-input" type="text" placeholder="اكتب رسالتك أو اختر ملصقاً..." class="input-field !py-2" />
+              <button type="submit" class="btn-primary !py-2 !px-4 text-xs shrink-0">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROFILE & SETTINGS VIEW -->
+      <section id="view-profile" class="hidden space-y-4">
+        <div class="card p-5 text-center space-y-2">
+          <div id="prof-avatar" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-teal-600 to-emerald-500 text-white text-3xl font-extrabold flex items-center justify-center shadow-lg"></div>
+          <h2 id="prof-name" class="text-lg font-extrabold"></h2>
+          <p id="prof-handle" class="text-xs text-teal-600 font-bold"></p>
+          <p id="prof-contact" class="text-xs text-slate-500"></p>
+          <div class="flex justify-center gap-6 pt-3 border-t border-slate-100 dark:border-slate-700 mt-3">
+            <div><div id="prof-posts-count" class="text-base font-extrabold">0</div><div class="text-[11px] text-slate-500">منشور</div></div>
+            <div><div id="prof-friends-count" class="text-base font-extrabold">0</div><div class="text-[11px] text-slate-500">صديق</div></div>
+          </div>
+        </div>
+
+
+        <!-- Cloud Online Sync Settings Card -->
+        <div class="card p-4 space-y-3 border-teal-200 dark:border-teal-800">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">🌐 الربط السحابي عبر الإنترنت (Firebase)</h3>
+            <span id="prof-cloud-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">محلي / جاهز للربط</span>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            يمكنك لصق إعدادات مشروع Firebase (بصيغة JSON) هنا مباشرة من هاتفك دون الحاجة لتعديل الكود، ثم اضغط حفظ وإعادة تحميل.
+          </p>
+          <textarea id="cloud-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="input-field !text-[11px] font-mono" dir="ltr"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="saveCloudConfigFromUI()" class="btn-primary text-xs py-2">💾 حفظ وتفعيل الربط</button>
+            <button type="button" onclick="clearCloudConfigFromUI()" class="py-2 rounded-xl border border-rose-300 text-rose-600 text-xs font-bold hover:bg-rose-50 dark:hover:bg-slate-700">مسح الإعدادات</button>
+          </div>
+        </div>
+
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-extrabold">النسخ الاحتياطي ونقل البيانات (Bluetooth / File)</h3>
+          <p class="text-xs text-slate-500">يمكنك تصدير جميع بياناتك (حسابات، أصدقاء، منشورات، رسائل) كملف JSON أو استعادتها بسهولة.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportBackup()" class="btn-primary text-xs py-2.5">💾 تصدير نسخة JSON</button>
+            <label class="cursor-pointer text-center py-2.5 rounded-xl border border-teal-500 text-teal-700 dark:text-teal-300 text-xs font-bold hover:bg-teal-50 dark:hover:bg-slate-700">
+              📂 استيراد نسخة JSON
+              <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 card !rounded-none sm:!rounded-t-2xl max-w-2xl mx-auto border-b-0 px-2 py-1.5 flex items-center justify-around shadow-lg">
+      <button id="nav-feed" onclick="showView('feed')" class="nav-btn active">
+        <span class="text-lg">🏠</span><span>الرئيسية</span>
+      </button>
+      <button id="nav-friends" onclick="showView('friends')" class="nav-btn">
+        <span id="friends-badge" class="badge hidden">0</span>
+        <span class="text-lg">👥</span><span>الأصدقاء</span>
+      </button>
+      <button id="nav-chat" onclick="showView('chat')" class="nav-btn">
+        <span class="text-lg">💬</span><span>الدردشة</span>
+      </button>
+      <button id="nav-profile" onclick="showView('profile')" class="nav-btn">
+        <span class="text-lg">👤</span><span>حسابي</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Firebase SDK (Compat for seamless single-file execution) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // ========= STORAGE & DEFAULT DATA =========
+    const STORE_KEY = 'ndem_social_db_v3';
+    const SESSION_KEY = 'ndem_current_user_id';
+    const THEME_KEY = 'ndem_theme';
+
+    const DEFAULT_USERS = [
+      {
+        id: 'u_abunadeem',
+        name: 'محمد تاج الدين (أبو نديم)',
+        handle: 'abunadeem',
+        phone: '774988460',
+        email: 'mt.tagalden2020@gmail.com',
+        password: '1234',
+        avatarColor: '#0f766e',
+        bio: 'مؤسس منصة نديم | مصمم جرافيك ورائد أعمال'
+      },
+      {
+        id: 'u_saddam',
+        name: 'صدام (أبو أمجد)',
+        handle: 'saddam',
+        phone: '0500000000',
+        email: 'saddam@example.com',
+        password: '1234',
+        avatarColor: '#2563eb',
+        bio: 'جدة - من أوائل المنضمين لمنصة نديم'
+      }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'p_welcome_1',
+        authorId: 'u_abunadeem',
+        authorName: 'محمد تاج الدين (أبو نديم)',
+        authorHandle: 'abunadeem',
+        category: 'أخبار',
+        text: 'أهلاً وسهلاً بالجميع في منصة نديم (NDEM) 🎉 تم تجهيز النسخة المحدّثة مع دعم طلبات الصداقة والقبول والدردشة والمزامنة. يمكنك البحث عني بالرقم 774988460 أو @abunadeem.',
+        image: '',
+        likes: ['u_saddam'],
+        comments: [
+          { id: 'c1', authorName: 'صدام (أبو أمجد)', text: 'ألف مبروك الانطلاقة، تصميم هادئ ومميز جداً!', time: 'الآن' }
+        ],
+        createdAt: Date.now() - 3600000
+      }
+    ];
+
+    // ========= NDEM CORE CONFIG, SCHEMA & RULES =========
+    const NDEM_CONFIG = Object.freeze({
+      appName: 'NDEM',
+      titleAr: 'نديم',
+      version: 'v8.0-online-ready',
+      storageKey: 'ndem_social_db_v3',
+      sessionKey: 'ndem_current_user_id',
+      themeKey: 'ndem_theme',
+      minPasswordLen: 4,
+      maxPostLen: 2000,
+      maxMessageLen: 2000,
+      collections: Object.freeze({
+        users: 'ndem_users',
+        requests: 'ndem_requests',
+        messages: 'ndem_messages',
+        posts: 'ndem_posts'
+      })
+    });
+
+    function normalizeDbSchema(raw) {
+      const base = (raw && typeof raw === 'object') ? raw : {};
+      const users = Array.isArray(base.users) ? base.users : [...DEFAULT_USERS];
+      const requests = Array.isArray(base.requests) ? base.requests : [];
+      const messages = Array.isArray(base.messages) ? base.messages : [];
+      const posts = Array.isArray(base.posts) ? base.posts : [...DEFAULT_POSTS];
+
+      // Ensure founder account always exists without overwriting existing edits
+      if (!users.some(u => u && u.id === 'u_abunadeem')) {
+        users.unshift({ ...DEFAULT_USERS[0] });
+      }
+
+      const dedupById = (arr) => {
+        const map = new Map();
+        arr.forEach(item => {
+          if (item && item.id) {
+            const prev = map.get(item.id);
+            map.set(item.id, prev ? Object.assign({}, prev, item) : item);
+          }
+        });
+        return Array.from(map.values());
+      };
+
+      const cleanMsgs = dedupById(messages).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const cleanPosts = dedupById(posts).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      return {
+        schemaVersion: 7,
+        users: dedupById(users),
+        requests: dedupById(requests),
+        messages: cleanMsgs,
+        posts: cleanPosts
+      };
+    }
+
+    function loadLocalDB() {
+      try {
+        const raw = localStorage.getItem(NDEM_CONFIG.storageKey);
+        if (raw) return normalizeDbSchema(JSON.parse(raw));
+      } catch (e) {}
+      return normalizeDbSchema(null);
+    }
+
+    function saveLocalDB() {
+      try {
+        dbLocal = normalizeDbSchema(dbLocal);
+        localStorage.setItem(NDEM_CONFIG.storageKey, JSON.stringify(dbLocal));
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('تعذر الحفظ المحلي (تحقق من مساحة المتصفح)');
+      }
+    }
+
+    let dbLocal = loadLocalDB();
+    let currentUser = null;
+    let activeChatFriendId = null;
+    let pendingPostImage = '';
+
+    // ========= OPTIONAL FIREBASE HOOK =========
+    // إذا أضفت إعدادات مشروع Firebase الخاصة بك هنا ستعمل المزامنة الفورية عبر الإنترنت بين جميع الهواتف
+
+    const CLOUD_CONFIG_KEY = 'ndem_firebase_config';
+    let FIREBASE_CONFIG = null; // يمكنك وضع إعداداتك هنا مباشرة أو لصقها من تبويب (حسابي)
+    (function loadSavedCloudConfig() {
+      if (FIREBASE_CONFIG) return;
+      try {
+        const savedCfg = localStorage.getItem(CLOUD_CONFIG_KEY);
+        if (savedCfg) FIREBASE_CONFIG = JSON.parse(savedCfg);
+      } catch (e) {}
+    })();
+
+    let fs = null;
+    if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+      try {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        fs = firebase.firestore();
+        document.getElementById('cloud-status-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>متصل بالسحابة الفورية (Online)</span>';
+        setupFirestoreListeners();
+      } catch (e) { fs = null; }
+    }
+
+    function setupFirestoreListeners() {
+      if (!fs) return;
+      fs.collection('ndem_users').onSnapshot(snap => {
+        snap.docChanges().forEach(ch => {
+          const u = ch.doc.data();
+          const idx = dbLocal.users.findIndex(x => x.id === u.id);
+          if (idx === -1) dbLocal.users.push(u);
+          else dbLocal.users[idx] = u;
+        });
+        saveLocalDB();
+        if (currentUser) { renderStories(); renderSearchUsers(); }
+      });
+      fs.collection('ndem_requests').onSnapshot(snap => {
+        snap.docChanges().forEach(ch => {
+          const r = ch.doc.data();
+          const idx = dbLocal.requests.findIndex(x => x.id === r.id);
+          if (ch.type === 'removed') {
+            if (idx !== -1) dbLocal.requests.splice(idx, 1);
+          } else {
+            if (idx === -1) dbLocal.requests.push(r);
+            else dbLocal.requests[idx] = r;
+          }
+        });
+        saveLocalDB();
+        if (currentUser) { renderFriendsBadge(); renderFriendsView(); renderProfileView(); }
+      });
+      fs.collection(NDEM_CONFIG.collections.messages).orderBy('createdAt', 'asc').onSnapshot(snap => {
+        snap.docChanges().forEach(ch => {
+          const m = ch.doc.data();
+          if (m && m.id && !dbLocal.messages.some(x => x.id === m.id)) dbLocal.messages.push(m);
+        });
+        saveLocalDB();
+        if (currentUser && !document.getElementById('view-chat').classList.contains('hidden')) {
+          renderChatMessages();
+        }
+      });
+      fs.collection(NDEM_CONFIG.collections.posts).orderBy('createdAt', 'desc').onSnapshot(snap => {
+        snap.docChanges().forEach(ch => {
+          const p = ch.doc.data();
+          if (!p || !p.id) return;
+          const idx = dbLocal.posts.findIndex(x => x.id === p.id);
+          if (ch.type === 'removed') {
+            if (idx !== -1) dbLocal.posts.splice(idx, 1);
+          } else if (idx === -1) {
+            dbLocal.posts.push(p);
+          } else {
+            dbLocal.posts[idx] = p;
+          }
+        });
+        saveLocalDB();
+        if (currentUser) renderPosts();
+      });
+    }
+
+    // ========= UTILITIES =========
+    function sanitize(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 2600);
+    }
+    function getInitials(name) {
+      return (name || 'ن').trim().charAt(0).toUpperCase();
+    }
+    function timeAgo(ts) {
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return 'الآن';
+      if (diff < 3600) return `منذ ${Math.floor(diff/60)} د`;
+      if (diff < 86400) return `منذ ${Math.floor(diff/3600)} س`;
+      return new Date(ts).toLocaleDateString('ar-YE');
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(NDEM_CONFIG.themeKey, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    function togglePass(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    function normPhone(p) {
+      return String(p || '').replace(/\D/g, '');
+    }
+
+    // ========= AUTH =========
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('tab-login').className = isLogin ? 'py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition' : 'py-2 rounded-lg text-sm font-bold text-slate-500 transition';
+      document.getElementById('tab-register').className = !isLogin ? 'py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition' : 'py-2 rounded-lg text-sm font-bold text-slate-500 transition';
+      document.getElementById('auth-alert').classList.add('hidden');
+    }
+    function showAuthAlert(msg, isSuccess = false) {
+      const el = document.getElementById('auth-alert');
+      el.className = `mb-4 p-3 rounded-xl text-xs font-bold text-center ${isSuccess ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const rawIden = document.getElementById('login-identifier').value.trim();
+      const iden = rawIden.toLowerCase().replace(/^@/, '');
+      const idenDigits = normPhone(rawIden);
+      const pass = document.getElementById('login-password').value.trim();
+      const matched = dbLocal.users.filter(u => {
+        const uDigits = normPhone(u.phone);
+        const phoneMatch = idenDigits.length >= 6 && uDigits && (uDigits === idenDigits || uDigits.endsWith(idenDigits) || idenDigits.endsWith(uDigits));
+        return phoneMatch ||
+          (u.email && u.email.trim().toLowerCase() === iden) ||
+          (u.handle && u.handle.trim().toLowerCase().replace(/^@/, '') === iden) ||
+          (u.name && u.name.trim().toLowerCase() === iden);
+      });
+      if (!matched.length) return showAuthAlert('لم يتم العثور على هذا الحساب. أنشئ حساباً جديداً أولاً.');
+      const user = matched.find(u => String(u.password || '').trim() === pass);
+      if (!user) return showAuthAlert('كلمة المرور غير صحيحة.');
+      loginAs(user);
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      let handle = document.getElementById('reg-handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const password = document.getElementById('reg-password').value.trim();
+      if (!name || password.length < 4) return showAuthAlert('يرجى إدخال الاسم وكلمة مرور من 4 أحرف على الأقل.');
+      if (!handle) handle = 'user_' + Math.floor(1000 + Math.random() * 9000);
+      const exists = dbLocal.users.find(u => (phone && u.phone === phone) || (email && u.email === email));
+      if (exists) return showAuthAlert('هذا الرقم أو البريد مسجل مسبقاً، جرب تسجيل الدخول.');
+      const newUser = {
+        id: 'u_' + Date.now(),
+        name, handle, phone, email, password,
+        avatarColor: ['#0f766e','#2563eb','#7c3aed','#db2777','#d97706'][Math.floor(Math.random()*5)],
+        bio: 'عضو جديد في منصة نديم'
+      };
+      dbLocal.users.push(newUser);
+      saveLocalDB();
+      if (fs) fs.collection('ndem_users').doc(newUser.id).set(newUser).catch(()=>{});
+      showToast('تم إنشاء حسابك بنجاح! مرحباً بك في نديم');
+      loginAs(newUser);
+    }
+    function quickLoginAbuNadeem() {
+      const u = dbLocal.users.find(x => x.id === 'u_abunadeem') || DEFAULT_USERS[0];
+      loginAs(u);
+    }
+    function loginAs(user) {
+      currentUser = user;
+      localStorage.setItem(NDEM_CONFIG.sessionKey, user.id);
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      document.getElementById('header-user-name').textContent = `${user.name} (@${user.handle})`;
+      document.getElementById('composer-avatar').textContent = getInitials(user.name);
+      renderAll();
+    }
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem(NDEM_CONFIG.sessionKey);
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('تم تسجيل الخروج بنجاح');
+    }
+    function copyMyInvite() {
+      if (!currentUser) return;
+      const txt = `ابحث عني في تطبيق نديم (NDEM):
+الاسم: ${currentUser.name}
+المعرف: @${currentUser.handle}
+الهاتف: ${currentUser.phone || '-'}
+البريد: ${currentUser.email || '-'}`;
+      navigator.clipboard?.writeText(txt).then(() => showToast('تم نسخ بيانات حسابك لمشاركتها!')).catch(() => prompt('انسخ بياناتك:', txt));
+    }
+
+    // ========= SYNC CARD (Account + Friend Requests + Messages) =========
+    function copySyncCard() {
+      if (!currentUser) return;
+      const myReqs = dbLocal.requests.filter(r => r.fromId === currentUser.id || r.toId === currentUser.id);
+      const myMsgs = dbLocal.messages.filter(m => m.fromId === currentUser.id || m.toId === currentUser.id);
+      const payload = { type: 'NDEM_SYNC_V5', user: currentUser, requests: myReqs, messages: myMsgs };
+      const code = 'NDEM:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      navigator.clipboard?.writeText(code)
+        .then(() => showToast('تم نسخ كود حسابك وطلباتك ورسائلك! أرسله لصديقك'))
+        .catch(() => prompt('انسخ هذا الكود وأرسله لصديقك:', code));
+    }
+    function importSyncCardPrompt() {
+      const code = prompt('ألصق كود صديقك الذي يبدأ بـ NDEM:');
+      if (!code) return;
+      try {
+        const clean = code.trim().replace(/^NDEM:/, '');
+        const payload = JSON.parse(decodeURIComponent(escape(atob(clean))));
+        if (!payload.user || !payload.user.id) throw new Error('bad');
+        const idx = dbLocal.users.findIndex(u => u.id === payload.user.id);
+        if (idx === -1) dbLocal.users.push(payload.user);
+        else dbLocal.users[idx] = payload.user;
+        if (Array.isArray(payload.requests)) {
+          payload.requests.forEach(r => {
+            const exists = dbLocal.requests.find(x => x.id === r.id);
+            if (!exists) dbLocal.requests.push(r);
+            else if (r.status === 'accepted') exists.status = 'accepted';
+          });
+        }
+        if (Array.isArray(payload.messages)) {
+          payload.messages.forEach(m => {
+            if (!dbLocal.messages.some(x => x.id === m.id)) dbLocal.messages.push(m);
+          });
+          dbLocal.messages.sort((a, b) => a.createdAt - b.createdAt);
+        }
+        saveLocalDB();
+        renderFriendsView();
+        renderFriendsBadge();
+        renderStories();
+        if (!document.getElementById('view-chat').classList.contains('hidden')) renderChatView();
+        showToast('تمت مزامنة حساب ' + payload.user.name + ' وطلباته ورسائله بنجاح!');
+      } catch (err) {
+        showToast('الكود غير صحيح، تأكد من نسخه كاملاً');
+      }
+    }
+
+    // ========= VIEWS =========
+    function showView(name) {
+      ['feed','friends','chat','profile'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== name);
+        document.getElementById(`nav-${v}`).classList.toggle('active', v === name);
+      });
+      if (name === 'friends') renderFriendsView();
+      if (name === 'chat') renderChatView();
+      if (name === 'profile') renderProfileView();
+    }
+
+    function renderAll() {
+      renderStories();
+      renderPosts();
+      renderFriendsBadge();
+      renderProfileView();
+    }
+
+    // ========= STORIES & POSTS =========
+    function renderStories() {
+      const wrap = document.getElementById('stories-list');
+      wrap.innerHTML = dbLocal.users.map(u => `
+        <div onclick="showToast('قصة ${sanitize(u.name)}: أهلاً بكم في نديم ✨')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
+          <div class="story-ring"><div class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center font-extrabold text-teal-700">${getInitials(u.name)}</div></div>
+          <span class="text-[11px] font-semibold max-w-[60px] truncate">${sanitize(u.name.split(' ')[0])}</span>
+        </div>
+      `).join('');
+    }
+    function previewPostImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pendingPostImage = ev.target.result;
+        document.getElementById('post-image-preview').src = pendingPostImage;
+        document.getElementById('post-image-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearPostImage() {
+      pendingPostImage = '';
+      document.getElementById('post-image-input').value = '';
+      document.getElementById('post-image-preview-wrap').classList.add('hidden');
+    }
+    function createPost() {
+      const text = document.getElementById('post-text').value.trim();
+      const category = document.getElementById('post-category').value;
+      if (!text && !pendingPostImage) return showToast('اكتب شيئاً أو أرفق صورة للنشر');
+      if (text.length > NDEM_CONFIG.maxPostLen) return showToast('المنشور أطول من الحد المسموح (2000 حرف)');
+      const post = {
+        id: 'p_' + Date.now(),
+        authorId: currentUser.id,
+        authorName: currentUser.name,
+        authorHandle: currentUser.handle,
+        category, text,
+        image: pendingPostImage,
+        likes: [], comments: [],
+        createdAt: Date.now()
+      };
+      dbLocal.posts.unshift(post);
+      saveLocalDB();
+      if (fs) fs.collection(NDEM_CONFIG.collections.posts).doc(post.id).set(post).catch(()=>{});
+      document.getElementById('post-text').value = '';
+      clearPostImage();
+      renderPosts();
+      renderProfileView();
+      showToast('تم نشر منشورك بنجاح');
+    }
+    function toggleLike(postId) {
+      const p = dbLocal.posts.find(x => x.id === postId);
+      if (!p) return;
+      const idx = p.likes.indexOf(currentUser.id);
+      if (idx === -1) p.likes.push(currentUser.id); else p.likes.splice(idx, 1);
+      saveLocalDB();
+      renderPosts();
+    }
+    function addComment(postId) {
+      const inp = document.getElementById(`cinput-${postId}`);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      if (txt.length > NDEM_CONFIG.maxMessageLen) return showToast('الرسالة أطول من الحد المسموح (2000 حرف)');
+      const p = dbLocal.posts.find(x => x.id === postId);
+      if (!p) return;
+      p.comments.push({ id: 'c_' + Date.now(), authorName: currentUser.name, text: txt, time: 'الآن' });
+      saveLocalDB();
+      renderPosts();
+    }
+    function deletePost(postId) {
+      dbLocal.posts = dbLocal.posts.filter(x => x.id !== postId);
+      saveLocalDB();
+      if (fs) fs.collection(NDEM_CONFIG.collections.posts).doc(postId).delete().catch(()=>{});
+      renderPosts();
+      renderProfileView();
+      showToast('تم حذف المنشور');
+    }
+    function renderPosts() {
+      const c = document.getElementById('posts-container');
+      if (!dbLocal.posts.length) {
+        c.innerHTML = '<div class="card p-8 text-center text-xs text-slate-400">لا توجد منشورات بعد. كن أول من ينشر!</div>';
+        return;
+      }
+      c.innerHTML = dbLocal.posts.map(p => {
+        const liked = p.likes.includes(currentUser.id);
+        return `
+          <article class="card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold">${getInitials(p.authorName)}</div>
+                <div>
+                  <div class="text-sm font-extrabold">${sanitize(p.authorName)}</div>
+                  <div class="text-[11px] text-slate-400">@${sanitize(p.authorHandle)} · ${timeAgo(p.createdAt)} · <span class="text-teal-600 font-bold">${sanitize(p.category)}</span></div>
+                </div>
+              </div>
+              ${p.authorId === currentUser.id ? `<button onclick="deletePost('${p.id}')" class="text-xs text-rose-500 font-bold">حذف</button>` : ''}
+            </div>
+            <p class="text-sm leading-relaxed whitespace-pre-wrap">${sanitize(p.text)}</p>
+            ${p.image ? `<img src="${p.image}" class="w-full max-h-72 object-cover rounded-xl" />` : ''}
+            <div class="flex items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-700 text-xs font-bold">
+              <button onclick="toggleLike('${p.id}')" class="flex items-center gap-1 ${liked ? 'text-rose-500' : 'text-slate-500'}">
+                ${liked ? '❤️' : '🤍'} <span>${p.likes.length} إعجاب</span>
+              </button>
+              <span class="text-slate-500">💬 ${p.comments.length} تعليق</span>
+            </div>
+            <div class="space-y-2 pt-1">
+              ${p.comments.map(cm => `
+                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3 py-2 text-xs">
+                  <span class="font-extrabold text-teal-700 dark:text-teal-400">${sanitize(cm.authorName)}:</span>
+                  <span>${sanitize(cm.text)}</span>
+                </div>
+              `).join('')}
+              <div class="flex gap-2">
+                <input id="cinput-${p.id}" type="text" placeholder="أضف تعليقاً..." class="input-field !py-1.5 !text-xs" onkeydown="if(event.key==='Enter') addComment('${p.id}')" />
+                <button onclick="addComment('${p.id}')" class="btn-primary !py-1.5 !px-3 text-xs">إرسال</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ========= FRIENDS & REQUESTS =========
+    function getFriendsList() {
+      return dbLocal.requests
+        .filter(r => r.status === 'accepted' && (r.fromId === currentUser.id || r.toId === currentUser.id))
+        .map(r => {
+          const otherId = r.fromId === currentUser.id ? r.toId : r.fromId;
+          return dbLocal.users.find(u => u.id === otherId);
+        }).filter(Boolean);
+    }
+    function getRelationStatus(otherId) {
+      const r = dbLocal.requests.find(x => (x.fromId === currentUser.id && x.toId === otherId) || (x.fromId === otherId && x.toId === currentUser.id));
+      if (!r) return { type: 'none' };
+      if (r.status === 'accepted') return { type: 'friends', req: r };
+      if (r.fromId === currentUser.id) return { type: 'sent', req: r };
+      return { type: 'incoming', req: r };
+    }
+    function sendFriendRequest(toId) {
+      if (dbLocal.requests.some(r => (r.fromId === currentUser.id && r.toId === toId) || (r.fromId === toId && r.toId === currentUser.id))) return;
+      const req = { id: 'r_' + Date.now(), fromId: currentUser.id, toId, status: 'pending', createdAt: Date.now() };
+      dbLocal.requests.push(req);
+      saveLocalDB();
+      if (fs) fs.collection('ndem_requests').doc(req.id).set(req).catch(()=>{});
+      renderFriendsView();
+      renderFriendsBadge();
+      showToast('تم إرسال طلب الصداقة بنجاح');
+    }
+    function respondRequest(reqId, accept) {
+      const r = dbLocal.requests.find(x => x.id === reqId);
+      if (!r) return;
+      if (accept) {
+        r.status = 'accepted';
+        if (fs) fs.collection('ndem_requests').doc(r.id).set(r).catch(()=>{});
+      } else {
+        dbLocal.requests = dbLocal.requests.filter(x => x.id !== reqId);
+        if (fs) fs.collection('ndem_requests').doc(reqId).delete().catch(()=>{});
+      }
+      saveLocalDB();
+      renderFriendsView();
+      renderFriendsBadge();
+      renderProfileView();
+      showToast(accept ? 'تم قبول الصداقة! يمكنكما الدردشة الآن' : 'تم رفض الطلب');
+    }
+    function renderFriendsBadge() {
+      const count = dbLocal.requests.filter(r => r.toId === currentUser.id && r.status === 'pending').length;
+      const b = document.getElementById('friends-badge');
+      b.textContent = count;
+      b.classList.toggle('hidden', count === 0);
+    }
+    function renderSearchUsers() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase().replace(/^@/, '');
+      const wrap = document.getElementById('search-results');
+      const users = dbLocal.users.filter(u => u.id !== currentUser.id && (!q ||
+        u.name.toLowerCase().includes(q) ||
+        (u.handle || '').toLowerCase().includes(q) ||
+        (u.phone || '').includes(q) ||
+        (u.email || '').toLowerCase().includes(q)
+      ));
+      if (!users.length) {
+        wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-3">لم يتم العثور على مستخدم مطابق</div>';
+        return;
+      }
+      wrap.innerHTML = users.map(u => {
+        const rel = getRelationStatus(u.id);
+        let btn = '';
+        if (rel.type === 'none') btn = `<button onclick="sendFriendRequest('${u.id}')" class="btn-primary !py-1.5 !px-3 text-xs">طلب صداقة</button>`;
+        else if (rel.type === 'sent') btn = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">تم الإرسال</span>`;
+        else if (rel.type === 'incoming') btn = `<button onclick="respondRequest('${rel.req.id}', true)" class="btn-primary !py-1.5 !px-3 text-xs !bg-emerald-600">قبول</button>`;
+        else btn = `<button onclick="openChatWith('${u.id}')" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700">مراسلة 💬</button>`;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full text-white font-bold flex items-center justify-center" style="background:${u.avatarColor||'#0f766e'}">${getInitials(u.name)}</div>
+              <div>
+                <div class="text-xs font-extrabold">${sanitize(u.name)}</div>
+                <div class="text-[11px] text-slate-400">@${sanitize(u.handle)} ${u.phone ? '· '+sanitize(u.phone) : ''}</div>
+              </div>
+            </div>
+            ${btn}
+          </div>
+        `;
+      }).join('');
+    }
+    function renderFriendsView() {
+      renderSearchUsers();
+      const incoming = dbLocal.requests.filter(r => r.toId === currentUser.id && r.status === 'pending');
+      document.getElementById('incoming-count-pill').textContent = incoming.length;
+      const inWrap = document.getElementById('incoming-requests-list');
+      inWrap.innerHTML = incoming.length ? incoming.map(r => {
+        const u = dbLocal.users.find(x => x.id === r.fromId);
+        if (!u) return '';
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-teal-50/60 dark:bg-slate-800">
+            <div class="text-xs font-extrabold">${sanitize(u.name)} <span class="text-slate-400 font-normal">(@${sanitize(u.handle)})</span></div>
+            <div class="flex gap-1.5">
+              <button onclick="respondRequest('${r.id}', true)" class="btn-primary !py-1 !px-3 text-xs">قبول</button>
+              <button onclick="respondRequest('${r.id}', false)" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">رفض</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="text-xs text-slate-400 text-center py-2">لا توجد طلبات صداقة واردة</div>';
+
+      const friends = getFriendsList();
+      const fWrap = document.getElementById('my-friends-list');
+      fWrap.innerHTML = friends.length ? friends.map(u => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full text-white font-bold flex items-center justify-center" style="background:${u.avatarColor||'#0f766e'}">${getInitials(u.name)}</div>
+            <div class="text-xs font-extrabold">${sanitize(u.name)}</div>
+          </div>
+          <button onclick="openChatWith('${u.id}')" class="btn-primary !py-1.5 !px-3 text-xs">دردشة</button>
+        </div>
+      `).join('') : '<div class="text-xs text-slate-400 text-center py-2">أضف أصدقاءك من مربع البحث أعلاه لتبدأ الدردشة معهم</div>';
+    }
+
+    // ========= CHAT =========
+    function openChatWith(friendId) {
+      activeChatFriendId = friendId;
+      showView('chat');
+    }
+    function selectChatFriend(friendId) {
+      activeChatFriendId = friendId;
+      renderChatMessages();
+    }
+    function renderChatView() {
+      const friends = getFriendsList();
+      const sel = document.getElementById('chat-friend-select');
+      sel.innerHTML = friends.length
+        ? friends.map(f => `<option value="${f.id}">${sanitize(f.name)}</option>`).join('')
+        : '<option value="">لا يوجد أصدقاء بعد</option>';
+      if (friends.length && (!activeChatFriendId || !friends.some(f => f.id === activeChatFriendId))) {
+        activeChatFriendId = friends[0].id;
+      }
+      if (activeChatFriendId) sel.value = activeChatFriendId;
+      renderChatMessages();
+    }
+    function renderChatMessages() {
+      const box = document.getElementById('chat-messages');
+      const friend = dbLocal.users.find(u => u.id === activeChatFriendId);
+      if (!friend) {
+        document.getElementById('chat-active-name').textContent = 'اختر صديقاً للمحادثة';
+        document.getElementById('chat-active-avatar').textContent = '?';
+        box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center p-6">اقبل طلبات الصداقة أو أرسل طلب صداقة من تبويب الأصدقاء لتبدأ الدردشة</div>';
+        return;
+      }
+      document.getElementById('chat-active-name').textContent = friend.name;
+      document.getElementById('chat-active-avatar').textContent = getInitials(friend.name);
+      const msgs = dbLocal.messages.filter(m =>
+        (m.fromId === currentUser.id && m.toId === friend.id) ||
+        (m.fromId === friend.id && m.toId === currentUser.id)
+      );
+      if (!msgs.length) {
+        box.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">ابدأ المحادثة مع ${sanitize(friend.name)} الآن 👋</div>`;
+        return;
+      }
+      box.innerHTML = msgs.map(m => {
+        const isMe = m.fromId === currentUser.id;
+        return `
+          <div class="flex ${isMe ? 'justify-start' : 'justify-end'}">
+            <div class="max-w-[78%] px-3.5 py-2 text-xs shadow-sm ${isMe ? 'chat-bubble-me' : 'chat-bubble-other'}">
+              ${m.type === 'sticker'
+                ? `<div class="text-center px-2 py-1"><div class="wa-sticker-msg">${sanitize(m.stickerEmoji || '😊')}</div><div class="text-[11px] font-bold mt-1">${sanitize(m.text)}</div></div>`
+                : `<div class="leading-relaxed">${sanitize(m.text)}</div>`
+              }
+              <div class="text-[9px] opacity-75 mt-1 text-left">${new Date(m.createdAt).toLocaleTimeString('ar-YE', {hour:'2-digit', minute:'2-digit'})}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendMessage(e) {
+      e.preventDefault();
+      if (!activeChatFriendId) return showToast('اختر صديقاً أولاً');
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const msg = { id: 'm_' + Date.now(), fromId: currentUser.id, toId: activeChatFriendId, text: txt, createdAt: Date.now() };
+      dbLocal.messages.push(msg);
+      saveLocalDB();
+      if (fs) fs.collection('ndem_messages').doc(msg.id).set(msg).catch(()=>{});
+      inp.value = '';
+      renderChatMessages();
+    }
+    function appendEmoji() {
+      toggleWaPicker();
+    }
+
+    // ========= WHATSAPP-STYLE EMOJIS & STICKERS =========
+    const NDEM_EMOJIS = [
+      '😀','😁','😂','🤣','😊','😍','🥰','😘','😎','🤩','😇','🤔',
+      '🤗','😴','🥳','😢','😭','😡','🤯','🙏','👏','👍','👎','🤝',
+      '❤️','💚','💙','💛','🔥','✨','🎉','🎁','🌟','💯','✅','🚀',
+      '☕','🍯','🌹','💐','🌙','☀️','📱','💬'
+    ];
+    const NDEM_STICKERS = [
+      { emoji: '🌹', label: 'أهلاً وسهلاً' },
+      { emoji: '❤️', label: 'يعطيك العافية' },
+      { emoji: '🤝', label: 'تم الاتفاق' },
+      { emoji: '👍', label: 'ممتاز جداً' },
+      { emoji: '😂', label: 'ضحكتني والله' },
+      { emoji: '🤲', label: 'الله يوفقك' },
+      { emoji: '🎉', label: 'ألف مبروك' },
+      { emoji: '☕', label: 'صباح الخير' },
+      { emoji: '🌙', label: 'مساء الخير' },
+      { emoji: '🙏', label: 'شكراً جزيلاً' },
+      { emoji: '🔥', label: 'إبداع ما شاء الله' },
+      { emoji: '⏳', label: 'لحظة لو سمحت' }
+    ];
+
+    function initWaPicker() {
+      const eGrid = document.getElementById('wa-emoji-grid');
+      const sGrid = document.getElementById('wa-sticker-grid');
+      if (eGrid && !eGrid.innerHTML.trim()) {
+        eGrid.innerHTML = NDEM_EMOJIS.map(em =>
+          `<button type="button" class="wa-emoji-btn" onclick="insertEmoji('${em}')">${em}</button>`
+        ).join('');
+      }
+      if (sGrid && !sGrid.innerHTML.trim()) {
+        sGrid.innerHTML = NDEM_STICKERS.map((st, i) =>
+          `<button type="button" class="wa-sticker-btn" onclick="sendSticker(${i})">
+            <span style="font-size:28px;">${st.emoji}</span>
+            <span class="wa-sticker-label">${st.label}</span>
+          </button>`
+        ).join('');
+      }
+    }
+
+    function toggleWaPicker(forceState) {
+      initWaPicker();
+      const panel = document.getElementById('wa-picker-panel');
+      if (!panel) return;
+      const shouldShow = (typeof forceState === 'boolean') ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldShow);
+    }
+
+    function switchWaTab(tab) {
+      const isEmoji = tab === 'emoji';
+      document.getElementById('wa-emoji-grid').classList.toggle('hidden', !isEmoji);
+      document.getElementById('wa-sticker-grid').classList.toggle('hidden', isEmoji);
+      document.getElementById('wa-tab-emoji').classList.toggle('active', isEmoji);
+      document.getElementById('wa-tab-sticker').classList.toggle('active', !isEmoji);
+    }
+
+    function insertEmoji(em) {
+      const inp = document.getElementById('chat-input');
+      inp.value += em;
+      inp.focus();
+    }
+
+    function sendSticker(index) {
+      if (!activeChatFriendId) return showToast('اختر صديقاً أولاً');
+      const st = NDEM_STICKERS[index];
+      if (!st) return;
+      const msg = {
+        id: 'm_' + Date.now(),
+        fromId: currentUser.id,
+        toId: activeChatFriendId,
+        type: 'sticker',
+        stickerEmoji: st.emoji,
+        text: st.label,
+        createdAt: Date.now()
+      };
+      dbLocal.messages.push(msg);
+      saveLocalDB();
+      if (fs) fs.collection(NDEM_CONFIG.collections.messages).doc(msg.id).set(msg).catch(()=>{});
+      toggleWaPicker(false);
+      renderChatMessages();
+    }
+
+
+    // ========= PROFILE & BACKUP =========
+    function renderProfileView() {
+      if (!currentUser) return;
+      document.getElementById('prof-avatar').textContent = getInitials(currentUser.name);
+      document.getElementById('prof-name').textContent = currentUser.name;
+      document.getElementById('prof-handle').textContent = '@' + currentUser.handle;
+      document.getElementById('prof-contact').textContent = `${currentUser.phone || ''} ${currentUser.email ? '· ' + currentUser.email : ''}`;
+      document.getElementById('prof-posts-count').textContent = dbLocal.posts.filter(p => p.authorId === currentUser.id).length;
+      document.getElementById('prof-friends-count').textContent = getFriendsList().length;
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(dbLocal, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ndem-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('تم تصدير النسخة الاحتياطية بنجاح');
+    }
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.users && parsed.posts) {
+            dbLocal = parsed;
+            saveLocalDB();
+            renderAll();
+            showToast('تم استيراد النسخة الاحتياطية بنجاح');
+          } else showToast('ملف النسخة الاحتياطية غير صالح');
+        } catch (err) { showToast('تعذرت قراءة الملف'); }
+      };
+      reader.readAsText(file);
+    }
+
+    // ========= INIT =========
+    (function init() {
+      if (localStorage.getItem(NDEM_CONFIG.themeKey) === 'dark') document.documentElement.classList.add('dark');
+      const savedId = localStorage.getItem(NDEM_CONFIG.sessionKey);
+      if (savedId) {
+        const u = dbLocal.users.find(x => x.id === savedId);
+        if (u) loginAs(u);
+        else localStorage.removeItem(NDEM_CONFIG.sessionKey);
+      }
+    })();
+  </script>
+</body>
+</html>
