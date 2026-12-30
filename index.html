@@ -2,1189 +2,2731 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>نديم | NDEM - منصة التواصل الاجتماعي</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة نديم (NDEM) - النسخة الشاملة</title>
   <style>
     :root {
       --primary: #0f766e;
-      --primary-light: #14b8a6;
       --primary-dark: #115e59;
-      --bg-main: #f4f7f6;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --font-scale: 15px;
     }
-    .dark {
-      --bg-main: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); margin: 0; padding: 0; overflow-x: hidden; transition: background-color 0.25s, color 0.25s; }
-    .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; }
-    .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 700; cursor: pointer; transition: transform 0.15s, opacity 0.15s; }
-    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
-    .btn-primary:active { transform: scale(0.98); }
-    .input-field { width: 100%; background-color: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 14px; outline: none; transition: border-color 0.2s; font-size: 14px; }
-    .input-field:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15); }
-    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-muted); padding: 6px 10px; border-radius: 12px; cursor: pointer; transition: all 0.2s; position: relative; }
-    .nav-btn.active { color: #0f766e; background: rgba(15, 118, 110, 0.1); }
-    .dark .nav-btn.active { color: #2dd4bf; background: rgba(45, 212, 191, 0.12); }
-    .badge { position: absolute; top: 2px; left: 4px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 800; border-radius: 999px; min-width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-    .story-ring { background: linear-gradient(45deg, #0f766e, #2dd4bf, #f59e0b); padding: 2.5px; border-radius: 999px; }
-    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 9999; box-shadow: 0 10px 25px rgba(0,0,0,0.2); animation: fadeInDown 0.25s ease; }
-    @keyframes fadeInDown { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    .chat-bubble-me { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border-radius: 16px 16px 4px 16px; }
-    .chat-bubble-other { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 16px 16px 16px 4px; }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 999px; }
-  
-    /* WhatsApp-style Emoji & Sticker Picker */
-    .wa-picker { position: relative; }
-    .wa-picker-panel {
-      position: absolute; bottom: 56px; right: 0; left: 0; z-index: 60;
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 16px; box-shadow: 0 -6px 24px rgba(0,0,0,0.14);
-      padding: 10px; max-height: 260px; display: flex; flex-direction: column; gap: 8px;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: var(--font-scale); padding-bottom: 68px; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .wa-picker-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
-    .wa-tab-btn { flex: 1; padding: 6px; border-radius: 10px; font-size: 12px; font-weight: 700; border: none; background: transparent; color: var(--text-muted); cursor: pointer; }
-    .wa-tab-btn.active { background: rgba(15, 118, 110, 0.12); color: var(--primary); }
-    .dark .wa-tab-btn.active { color: #2dd4bf; }
-    .wa-grid-emoji { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; overflow-y: auto; max-height: 180px; }
-    .wa-emoji-btn { font-size: 22px; padding: 6px 0; border-radius: 10px; border: none; background: transparent; cursor: pointer; transition: transform 0.1s, background 0.15s; }
-    .wa-emoji-btn:hover { background: var(--bg-main); transform: scale(1.15); }
-    .wa-grid-stickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow-y: auto; max-height: 180px; }
-    .wa-sticker-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 10px 6px; border-radius: 14px; border: 1px solid var(--border-color);
-      background: var(--bg-main); cursor: pointer; transition: transform 0.12s;
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .wa-sticker-btn:hover { transform: scale(1.04); border-color: #0d9488; }
-    .wa-sticker-msg { font-size: 44px; line-height: 1.1; text-align: center; }
-    .wa-sticker-label { font-size: 11px; font-weight: 700; margin-top: 2px; color: var(--text-muted); }
-  </style>
-  <style id="ndem-fallback-css">
-    /* Safe fallback tokens if CDN CSS/Tailwind is delayed or blocked */
-    .ndem-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .ndem-status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; font-size: 11px; border: 1px solid var(--border-color); background: var(--bg-main); }
+    .icon-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* شريط الحالة العلوي (Status Strip) */
+    .status-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .status-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 64px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 0;
+    }
+    .status-ring {
+      padding: 2px;
+      border-radius: 50%;
+      border: 2.5px solid var(--primary);
+      display: inline-flex;
+    }
+    .status-label { font-size: 0.72rem; white-space: nowrap; max-width: 66px; overflow: hidden; text-overflow: ellipsis; }
+
+    .container { max-width: 820px; margin: 12px auto; padding: 0 12px; display: grid; gap: 12px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: grid; gap: 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title { font-weight: 700; font-size: 1rem; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-light { background: var(--card); color: var(--primary); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .list { display: grid; gap: 8px; }
+    .cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      text-align: right;
+      width: 100%;
+      color: var(--text);
+    }
+    .cell:hover { border-color: var(--primary); }
+    .cell-info { flex: 1; min-width: 0; }
+    .cell-name { font-weight: 700; font-size: 0.94rem; }
+    .cell-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { background: var(--primary); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+
+    .av-img, .av-fallback {
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      object-fit: cover;
+    }
+    .av-sm { width: 32px; height: 32px; font-size: 0.85rem; }
+    .av-md { width: 44px; height: 44px; font-size: 1.1rem; }
+    .av-lg { width: 88px; height: 88px; font-size: 2rem; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+    /* شبكة القوائم */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .menu-tile {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu-tile:hover { border-color: var(--primary); }
+    .menu-tile span.ico { font-size: 1.4rem; }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 25;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .nav-btn.active { color: var(--primary); background: rgba(15,118,110,0.08); }
+    .nav-btn .ico { font-size: 1.15rem; }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 12px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-window {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-body { overflow-y: auto; padding: 14px; flex: 1; background: var(--bg); }
+    .chat-messages { display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+    .msg {
+      max-width: 82%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg-me { align-self: flex-start; background: #ccfbf1; color: #0f172a; border-bottom-right-radius: 4px; }
+    .msg-other { align-self: flex-end; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .sticker-emoji { font-size: 2rem; display: block; text-align: center; }
+    .chat-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .sticker-bar { display: flex; gap: 6px; padding: 6px 12px; background: var(--bg); border-top: 1px solid var(--border); overflow-x: auto; }
+    .sticker-btn { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 1.05rem; }
+
+    .input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .profile-center { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .status-preview {
+      min-height: 150px;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .status-progress {
+      height: 5px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .status-progress-bar { height: 100%; background: #fff; width: 0%; transition: width 0.25s linear; }
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 10001;
+    }
+
+    /* ===== Responsive Layout, Safe Areas & Smart Mobile Fit ===== */
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+    body {
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+    header {
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+    .bottom-nav {
+      padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .status-strip {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-wrap: nowrap;
+    }
+    .status-strip-inner {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .container {
+      width: 100%;
+      max-width: 820px;
+    }
+    .modal-window {
+      max-height: min(90dvh, 760px);
+    }
+    @media (max-width: 480px) {
+      .header-actions .icon-btn span:not(#headerAvatar) { font-size: 0.75rem; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-backdrop { padding: 8px; }
+      .modal-window { border-radius: 14px; }
+    }
+
+    /* ===== Calls Tab Split (Voice / Video) ===== */
+    .split-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .split-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .split-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .call-video-stage {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      background: #0f172a;
+      object-fit: cover;
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Media Quality Picker & Chat Media ===== */
+    .media-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .quality-select {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .chat-media-img, .chat-media-vid {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .quality-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(15,118,110,0.14);
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+    body.dark .quality-pill {
+      background: rgba(45,212,191,0.18);
+      color: #5eead4;
+    }
+
+    /* ===== Status Privacy Toggle & Picker ===== */
+    .privacy-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .contact-check-list {
+      display: grid;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .contact-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+    }
+    .contact-check-item input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .privacy-chip {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+
+    /* ===== Swipe-to-Reply & Long-Press Reactions (Chats & Groups) ===== */
+    .msg-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .msg-row.me { align-items: flex-start; }
+    .msg-row.other { align-items: flex-end; }
+    .msg {
+      position: relative;
+      transition: transform 0.14s ease;
+      cursor: pointer;
+    }
+    .msg.swiping { transition: none; }
+    .msg-reply-quote {
+      font-size: 0.75rem;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.08);
+      border-right: 3px solid var(--primary);
+      opacity: 0.92;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.dark .msg-reply-quote { background: rgba(255, 255, 255, 0.08); }
+    .msg-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .react-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .react-chip.is-mine {
+      border-color: var(--primary);
+      background: rgba(15, 118, 110, 0.12);
+    }
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      font-size: 0.8rem;
+    }
+    .reply-banner.is-open { display: flex; }
+    .reply-banner-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .reply-banner-close {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .reaction-popover {
+      position: fixed;
+      z-index: 10005;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      flex-wrap: wrap;
+      max-width: 92vw;
+    }
+    .reaction-popover.is-open { display: flex; }
+    .react-opt-btn {
+      border: none;
+      background: transparent;
+      font-size: 1.22rem;
+      padding: 4px 6px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .react-opt-btn:hover { transform: scale(1.22); background: var(--bg); }
+
+
+    /* ===== Voice Recording, Media Bubbles & Unified Gestures ===== */
+    .voice-btn.is-rec {
+      background: var(--danger) !important;
+      color: #fff !important;
+      border-color: var(--danger) !important;
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .chat-audio {
+      width: 100%;
+      max-width: 240px;
+      height: 36px;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .msg-media-guard {
+      pointer-events: none;
+    }
+    .msg-row {
+      touch-action: pan-y;
+    }
+    #ndemAuthGate {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #ndemAuthGate.is-open { display: flex; }
+    .ndem-auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+
+    /* ===== Reliable Swipe-Left Reply + Voice + Camera/Video Capture ===== */
+    .msg-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .msg-row.me { align-items: flex-start; }
+    .msg-row.other { align-items: flex-end; }
+    .msg-reply-hint {
+      position: absolute;
+      top: 50%;
+      right: -34px;
+      transform: translateY(-50%) scale(0.75);
+      opacity: 0;
+      font-size: 1rem;
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .msg-row.swipe-ready .msg-reply-hint {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+    .msg {
+      position: relative;
+      transition: transform 0.14s ease;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .msg.swiping { transition: none; }
+    .msg-media-guard, .chat-media-img { pointer-events: none; }
+    .rec-timer-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--danger);
+      background: rgba(220,38,38,0.1);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rec-timer-pill.is-active { display: inline-flex; }
+    .cam-stage-box { display: grid; gap: 10px; text-align: center; }
+    .cam-video-el { width: 100%; max-height: 300px; border-radius: 14px; background: #0f172a; object-fit: cover; }
+
+
+    /* ===== Message Actions (Copy / Edit / Star / Delete for Me & Everyone) + Directional Swipe ===== */
+    .msg-row.other .msg-reply-hint { right: auto; left: -34px; }
+    .msg-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .msg-star-badge { color: #eab308; font-weight: 800; }
+    .msg-edited-label { font-style: italic; opacity: 0.85; }
+    .msg-deleted-bubble { opacity: 0.65; font-style: italic; }
+    .msg-actions-sheet {
+      position: fixed;
+      z-index: 10006;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+      min-width: 210px;
+      max-width: 90vw;
+    }
+    .msg-actions-sheet.is-open { display: flex; }
+    .msg-action-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .msg-action-btn:hover { background: var(--bg); }
+    .msg-action-btn.danger { color: var(--danger); }
+
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- Toast Container -->
-  <div id="toast-container"></div>
+<header>
+  <div class="brand">منصة نديم (NDEM)</div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openProfileModal()" title="الحساب">
+      <span id="headerAvatar"></span>
+      <span>حسابي</span>
+    </button>
+    <button class="icon-btn" onclick="openNdemAuthGate()">دخول</button>
+    <button class="icon-btn" onclick="openModal('switchModal')">تبديل</button>
+    <button class="icon-btn" onclick="exportBackup()">تصدير</button>
+    <button class="icon-btn" onclick="document.getElementById('importFile').click()">استيراد</button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+  </div>
+</header>
 
-  <!-- AUTH SCREEN -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900">
-    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 text-slate-800">
-      <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white text-2xl font-extrabold shadow-lg mb-3">N</div>
-        <h1 class="text-2xl font-extrabold text-teal-800">نديم | NDEM</h1>
-        <p class="text-xs text-slate-500 mt-1">منصة تواصل اجتماعي آمنة، هادئة وسريعة</p>
-        <div id="cloud-status-badge" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>متصل وجاهز للتسجيل الفوري</span>
+<!-- شريط الحالة العلوي -->
+<div class="status-strip" id="statusStrip"></div>
+
+<main class="container">
+  <!-- 1. تبويب الدردشات -->
+  <section id="tab-chats" class="tab-view active">
+    <div class="card">
+      <h2 class="card-title">
+        <span>الدردشات والأصدقاء</span>
+        <span class="badge" id="friendsCount">0</span>
+      </h2>
+      <div id="friendsList" class="list"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title"><span>آخر المنشورات</span></h2>
+      <div id="postsList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- 2. تبويب القروبات (المجموعات) -->
+  <section id="tab-groups" class="tab-view">
+    <div class="card">
+      <h2 class="card-title">
+        <span>المجموعات (القروبات)</span>
+        <button class="btn btn-primary" onclick="openModal('newGroupModal')">+ قروب جديد</button>
+      </h2>
+      <div id="groupsList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- 3. تبويب الحالات -->
+  <section id="tab-statuses" class="tab-view">
+    <div class="card">
+      <h2 class="card-title">
+        <span>الحالات (نص / صورة / فيديو)</span>
+        <div class="row">
+          <button class="btn btn-light" onclick="openStatusPrivacyModal()">🔒 الخصوصية</button>
+          <button class="btn btn-primary" onclick="openAddStatusModal()">+ إضافة حالة</button>
+        </div>
+      </h2>
+      <div id="statusPrivacySummary" style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;"></div>
+      <div id="statusesList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- 3b. تبويب المكالمات (مقسّم إلى صوت وفيديو) -->
+  <section id="tab-calls" class="tab-view">
+    <div class="card">
+      <h2 class="card-title">
+        <span>المكالمات</span>
+        <span class="badge" id="callsCount">0</span>
+      </h2>
+      <div class="split-tabs">
+        <button type="button" class="split-tab active" id="callTabVoice" onclick="switchCallMode('voice')">🎙️ صوت</button>
+        <button type="button" class="split-tab" id="callTabVideo" onclick="switchCallMode('video')">📹 فيديو</button>
+      </div>
+      <div class="field">
+        <label>اختر صديقاً لإجراء مكالمة</label>
+        <div class="row" style="flex-wrap:nowrap;">
+          <select id="callFriendSelect" class="input"></select>
+          <button type="button" class="btn btn-primary" onclick="startCall()" style="white-space:nowrap;">اتصال وتسجيل</button>
         </div>
       </div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--muted);margin:10px 0 6px;">سجل المكالمات</div>
+      <div id="callsList" class="list"></div>
+    </div>
+  </section>
 
-      <!-- Auth Tabs -->
-      <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl mb-5">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition">تسجيل الدخول</button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-sm font-bold text-slate-500 transition">إنشاء حساب جديد</button>
+  <!-- 4. تبويب القوائم والإعدادات الشاملة -->
+  <section id="tab-menu" class="tab-view">
+    <div class="card">
+      <h2 class="card-title"><span>القوائم والإعدادات الشاملة</span></h2>
+      <div class="menu-grid">
+        <button class="menu-tile" onclick="openProfileModal()"><span class="ico">👤</span>الحساب والبروفايل</button>
+        <button class="menu-tile" onclick="openModal('switchModal')"><span class="ico">🔄</span>تبديل الحساب</button>
+        <button class="menu-tile" onclick="openModal('devicesModal')"><span class="ico">💻</span>الأجهزة المرتبطة</button>
+        <button class="menu-tile" onclick="openModal('themeModal')"><span class="ico">🎨</span>الشكل والمظهر</button>
+        <button class="menu-tile" onclick="openModal('broadcastModal')"><span class="ico">📢</span>الرسائل الجماعية</button>
+        <button class="menu-tile" onclick="openModal('eventsModal')"><span class="ico">📅</span>المناسبات</button>
+        <button class="menu-tile" onclick="openModal('notificationsModal')"><span class="ico">🔔</span>الإشعارات</button>
+        <button class="menu-tile" onclick="openModal('accessModal')"><span class="ico">♿</span>الوصول والخط</button>
+        <button class="menu-tile" onclick="openModal('langModal')"><span class="ico">🌐</span>لغة التطبيق</button>
+        <button class="menu-tile" onclick="openModal('socialModal')"><span class="ico">🔗</span>ربط التواصل الاجتماعي</button>
+        <button class="menu-tile" onclick="openModal('notesModal')"><span class="ico">📝</span>الملاحظات</button>
+        <button class="menu-tile" onclick="openModal('inviteModal')"><span class="ico">📨</span>دعوة صديق</button>
+        <button class="menu-tile" onclick="openModal('subsModal')"><span class="ico">⭐</span>الاشتراكات</button>
+        <button class="menu-tile" onclick="openModal('helpModal')"><span class="ico">❓</span>المساعدة والدعم</button>
       </div>
+    </div>
+  </section>
+</main>
 
-      <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-bold text-center"></div>
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="chats" onclick="switchTab('chats')"><span class="ico">💬</span>الدردشات</button>
+  <button class="nav-btn" data-tab="groups" onclick="switchTab('groups')"><span class="ico">👥</span>القروبات</button>
+  <button class="nav-btn" data-tab="statuses" onclick="switchTab('statuses')"><span class="ico">⭕</span>الحالات</button>
+  <button class="nav-btn" data-tab="calls" onclick="switchTab('calls')"><span class="ico">📞</span>المكالمات</button>
+  <button class="nav-btn" data-tab="menu" onclick="switchTab('menu')"><span class="ico">☰</span>القوائم</button>
+</nav>
 
-      <!-- Login Form -->
-      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+<!-- 1. نافذة الدردشة مع صديق -->
+<div id="chatModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('chatModal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div class="row">
+        <span id="chatHeaderAvatar"></span>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف أو البريد أو @المعرف</label>
-          <input id="login-identifier" type="text" required placeholder="مثال: 774988460 أو @abunadeem" class="input-field !bg-slate-50 !text-slate-900" />
+          <div id="chatHeaderName" style="font-weight:700;"></div>
+          <div id="chatHeaderSub" style="font-size:0.78rem;opacity:0.9;"></div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور</label>
-          <div class="relative">
-            <input id="login-password" type="password" required placeholder="أدخل كلمة المرور" class="input-field !bg-slate-50 !text-slate-900 pl-12" />
-            <button type="button" onclick="togglePass('login-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-teal-700 font-bold">إظهار</button>
-          </div>
-        </div>
-        <button type="submit" class="btn-primary w-full py-3 text-sm mt-2">دخول إلى نديم</button>
-      </form>
+      </div>
+      <button class="modal-close" onclick="closeModal('chatModal')">×</button>
+    </div>
+    <div class="modal-body"><div id="chatMessages" class="chat-messages"></div></div>
+    <div class="sticker-bar">
+      <button class="sticker-btn" onclick="sendSticker('😂','ضحكتني والله')">😂</button>
+      <button class="sticker-btn" onclick="sendSticker('😍','روعة')">😍</button>
+      <button class="sticker-btn" onclick="sendSticker('👍','تمام')">👍</button>
+      <button class="sticker-btn" onclick="sendSticker('❤️','حياك الله')">❤️</button>
+      <button class="sticker-btn" onclick="sendSticker('🎉','مبروك')">🎉</button>
+    </div>
+        <div id="chatReplyBanner" class="reply-banner">
+      <div class="reply-banner-text" id="chatReplyText"></div>
+      <button type="button" class="reply-banner-close" onclick="clearReplyState('chat')" title="إلغاء الرد">✕</button>
+    </div>
+    <div class="media-toolbar">
+      <button type="button" class="btn btn-light" style="padding:5px 9px;font-size:0.78rem;" onclick="document.getElementById('chatImageInput').click()">🖼️ صورة</button>
+      <button type="button" class="btn btn-light" style="padding:5px 9px;font-size:0.78rem;" onclick="document.getElementById('chatVideoInput').click()">🎬 فيديو</button>
+      <select id="chatMediaQuality" class="quality-select" onchange="saveMediaQualityPref(this.value)" title="دقة الإرسال">
+        <option value="normal">دقة عادية</option>
+        <option value="hd" selected>دقة HD</option>
+        <option value="4k">دقة 4K</option>
+      </select>
+      <input type="file" id="chatImageInput" accept="image/*" style="display:none" onchange="handleChatMedia(event,'image')" />
+      <input type="file" id="chatVideoInput" accept="video/*" style="display:none" onchange="handleChatMedia(event,'video')" />
+    </div>
+    <div class="chat-footer">
+      <button type="button" id="chatVoiceBtn" class="btn btn-light" onclick="toggleVoiceRecord('chat')" title="تسجيل صوتي">🎙️</button>
+      <button type="button" id="chatVideoRecBtn" class="btn btn-light" onclick="openMediaCaptureModal('chat','video')" title="تصوير فيديو">🎥</button>
+      <button type="button" id="chatCamBtn" class="btn btn-light" onclick="openMediaCaptureModal('chat','photo')" title="تصوير كاميرا">📷</button>
+      <span id="chatRecTimer" class="rec-timer-pill">● 00:00</span>
+      <input id="chatInput" class="input" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter') sendMessage()" />
+      <button class="btn btn-primary" onclick="sendMessage()">إرسال</button>
+    </div>
+  </div>
+</div>
 
-      <!-- Register Form -->
-      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3 hidden">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الكامل</label>
-          <input id="reg-name" type="text" required placeholder="مثال: أحمد علي" class="input-field !bg-slate-50 !text-slate-900" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف</label>
-            <input id="reg-phone" type="tel" placeholder="77xxxxxxx" class="input-field !bg-slate-50 !text-slate-900" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">المعرف (اختياري)</label>
-            <input id="reg-handle" type="text" placeholder="ahmed" class="input-field !bg-slate-50 !text-slate-900" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني (اختياري)</label>
-          <input id="reg-email" type="email" placeholder="name@example.com" class="input-field !bg-slate-50 !text-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور (4 أحرف فأكثر)</label>
-          <div class="relative">
-            <input id="reg-password" type="password" required minlength="4" placeholder="••••••••" class="input-field !bg-slate-50 !text-slate-900 pl-12" />
-            <button type="button" onclick="togglePass('reg-password')" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-teal-700 font-bold">إظهار</button>
-          </div>
-        </div>
-        <button type="submit" class="btn-primary w-full py-3 text-sm mt-2">إنشاء الحساب والدخول فوراً</button>
-      </form>
+<!-- 2. نافذة القروب المستقلة -->
+<div id="groupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupModal')">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div>
+        <div id="groupHeaderName" style="font-weight:700;"></div>
+        <div id="groupHeaderMeta" style="font-size:0.76rem;opacity:0.9;"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('groupModal')">×</button>
+    </div>
+    <div class="modal-body"><div id="groupMessages" class="chat-messages"></div></div>
+    <div id="groupReplyBanner" class="reply-banner">
+      <div class="reply-banner-text" id="groupReplyText"></div>
+      <button type="button" class="reply-banner-close" onclick="clearReplyState('group')" title="إلغاء الرد">✕</button>
+    </div>
+        <div class="media-toolbar">
+      <button type="button" class="btn btn-light" style="padding:5px 9px;font-size:0.78rem;" onclick="document.getElementById('groupImageInput').click()">🖼️ صورة</button>
+      <button type="button" class="btn btn-light" style="padding:5px 9px;font-size:0.78rem;" onclick="document.getElementById('groupVideoInput').click()">🎬 فيديو</button>
+      <select id="groupMediaQuality" class="quality-select" onchange="saveMediaQualityPref(this.value)" title="دقة الإرسال">
+        <option value="normal">دقة عادية</option>
+        <option value="hd" selected>دقة HD</option>
+        <option value="4k">دقة 4K</option>
+      </select>
+      <input type="file" id="groupImageInput" accept="image/*" style="display:none" onchange="handleGroupMedia(event,'image')" />
+      <input type="file" id="groupVideoInput" accept="video/*" style="display:none" onchange="handleGroupMedia(event,'video')" />
+    </div>
+    <div class="chat-footer">
+      <button type="button" id="groupVoiceBtn" class="btn btn-light" onclick="toggleVoiceRecord('group')" title="تسجيل صوتي">🎙️</button>
+      <button type="button" id="groupVideoRecBtn" class="btn btn-light" onclick="openMediaCaptureModal('group','video')" title="تصوير فيديو">🎥</button>
+      <button type="button" id="groupCamBtn" class="btn btn-light" onclick="openMediaCaptureModal('group','photo')" title="تصوير كاميرا">📷</button>
+      <span id="groupRecTimer" class="rec-timer-pill">● 00:00</span>
+      <input id="groupInput" class="input" placeholder="رسالة إلى المجموعة..." onkeydown="if(event.key==='Enter') sendGroupMessage()" />
+      <button class="btn btn-primary" onclick="sendGroupMessage()">إرسال</button>
+    </div>
+  </div>
+</div>
 
-      <div class="mt-5 pt-4 border-t border-slate-100">
-        <button onclick="quickLoginAbuNadeem()" class="w-full py-2.5 rounded-xl border border-teal-200 bg-teal-50 text-teal-800 text-xs font-bold hover:bg-teal-100 transition">
-          ⚡ دخول سريع بحساب أبو نديم (محمد تاج الدين)
-        </button>
+<!-- نافذة إنشاء قروب جديد -->
+<div id="newGroupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('newGroupModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">إنشاء قروب جديد</div><button class="modal-close" onclick="closeModal('newGroupModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label>اسم المجموعة</label><input id="newGroupName" class="input" placeholder="مثال: مجموعة الأصدقاء" /></div>
+      <div class="field"><label>وصف المجموعة</label><input id="newGroupDesc" class="input" placeholder="وصف مختصر" /></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="createGroup()">إنشاء القروب</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. نافذة إضافة حالة (نص/صورة/فيديو + خط + لون + مدة 30-120 ثانية) -->
+<div id="addStatusModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('addStatusModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">إضافة حالة جديدة</div><button class="modal-close" onclick="closeModal('addStatusModal')">×</button></div>
+    <div class="modal-body">
+      <div id="statusLivePreview" class="status-preview" style="background:#0f766e;color:#ffffff;">معاينة الحالة</div>
+      <div class="field">
+        <label>نوع الحالة</label>
+        <select id="statusType" onchange="updateStatusForm()">
+          <option value="text">نص</option>
+          <option value="image">صورة</option>
+          <option value="video">فيديو</option>
+        </select>
+      </div>
+      <div class="field" id="statusMediaField" style="display:none;">
+        <label>اختيار ملف (صورة أو فيديو)</label>
+        <input type="file" id="statusMediaInput" class="input" accept="image/*,video/*" onchange="handleStatusMedia(event)" />
+      </div>
+      <div class="field"><label>نص الحالة</label><textarea id="statusText" rows="2" oninput="refreshStatusPreview()" placeholder="اكتب حالتك هنا..."></textarea></div>
+      <div class="row">
+        <div class="field" style="flex:1;"><label>لون الخلفية</label><input type="color" id="statusBgColor" value="#0f766e" onchange="refreshStatusPreview()" /></div>
+        <div class="field" style="flex:1;"><label>لون الخط</label><input type="color" id="statusTextColor" value="#ffffff" onchange="refreshStatusPreview()" /></div>
+        <div class="field" style="flex:1;">
+          <label>نوع الخط</label>
+          <select id="statusFont" onchange="refreshStatusPreview()">
+            <option value="system-ui">عادي</option>
+            <option value="'Times New Roman', serif">كلاسيكي</option>
+            <option value="monospace">رقمي</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>الفترة الزمنية للحالة: <strong id="statusDurLabel">30 ثانية</strong> (من 30 إلى 120 ثانية)</label>
+        <input type="range" id="statusDuration" min="30" max="120" step="10" value="30" oninput="document.getElementById('statusDurLabel').textContent=this.value+' ثانية'" style="width:100%;" />
+      </div>
+      <div class="privacy-box">
+        <div class="field" style="margin-bottom:0;">
+          <label>من يمكنه مشاهدة هذه الحالة</label>
+          <select id="statusPrivacyMode" onchange="toggleStatusPrivacyContacts('statusPrivacyMode','statusPrivacyContactsWrap')">
+            <option value="contacts">جهات اتصالي</option>
+            <option value="except">جهات اتصالي باستثناء...</option>
+            <option value="only">المشاركة فقط مع...</option>
+          </select>
+        </div>
+        <div id="statusPrivacyContactsWrap" style="display:none;">
+          <div id="statusPrivacyContactsList" class="contact-check-list"></div>
+        </div>
+        <label class="toggle-row">
+          <span>السماح بمشاركة الحالة</span>
+          <input type="checkbox" id="statusAllowShare" checked />
+        </label>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="publishStatus()">نشر الحالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة عرض الحالة مع تمديد المدة يدوياً -->
+<div id="viewStatusModal" class="modal-backdrop" onclick="if(event.target===this) closeStatusViewer()">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div id="viewStatusAuthor" style="font-weight:700;"></div>
+      <button class="modal-close" onclick="closeStatusViewer()">×</button>
+    </div>
+    <div class="modal-body" style="background:#0f172a;color:#fff;">
+      <div class="status-progress"><div id="statusProgressBar" class="status-progress-bar"></div></div>
+      <div id="viewStatusContent" class="status-preview" style="min-height:240px;"></div>
+      <div class="row" style="justify-content:space-between;">
+        <span id="statusTimerText" style="font-size:0.85rem;">المتبقي: 30ث</span>
+        <div class="row">
+          <button class="btn btn-light" id="shareStatusBtn" onclick="shareActiveStatus()">↗ مشاركة</button>
+          <button class="btn btn-light" onclick="extendActiveStatus(30)">+ تمديد 30 ثانية</button>
+          <button class="btn btn-danger" onclick="deleteActiveStatus()">حذف</button>
+        </div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- MAIN APP -->
-  <div id="main-app" class="hidden flex-1 flex flex-col max-w-2xl w-full mx-auto pb-20">
-    <!-- Header -->
-    <header class="sticky top-0 z-40 card !rounded-none sm:!rounded-b-2xl border-t-0 px-4 py-3 flex items-center justify-between shadow-sm">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center text-white font-extrabold shadow">N</div>
-        <div>
-          <div class="text-sm font-extrabold leading-tight flex items-center gap-1.5">
-            نديم <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">NDEM</span>
-          </div>
-          <div id="header-user-name" class="text-[11px] text-slate-500"></div>
+<!-- 4. نافذة البروفايل وصورة البروفايل (إضافة / تعديل / إزالة) -->
+<div id="profileModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('profileModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الحساب وصورة البروفايل</div><button class="modal-close" onclick="closeModal('profileModal')">×</button></div>
+    <div class="modal-body">
+      <div class="profile-center">
+        <div id="profileAvatarPreview"></div>
+        <div class="row" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="document.getElementById('avatarInput').click()">إضافة صورة</button>
+          <button class="btn btn-light" onclick="document.getElementById('avatarInput').click()">تعديل الصورة</button>
+          <button class="btn btn-danger" onclick="removeAvatar()">إزالة الصورة</button>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="toggleTheme()" title="الوضع الليلي" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-sm">🌓</button>
-        <button onclick="copyMyInvite()" title="نسخ بيانات حسابي لدعوة صديق" class="px-2.5 py-1.5 rounded-xl bg-teal-50 text-teal-700 text-[11px] font-bold hover:bg-teal-100 transition">نسخ معرّفي</button>
-        <button onclick="logout()" title="تبديل الحساب / خروج" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100 transition">تبديل الحساب</button>
-      </div>
-    </header>
-
-    <!-- CONTENT AREA -->
-    <main class="flex-1 p-3 sm:p-4 space-y-4">
-
-      <!-- 1. FEED VIEW -->
-      <section id="view-feed" class="space-y-4">
-        <!-- Stories -->
-        <div class="card p-3 flex items-center gap-3 overflow-x-auto">
-          <div onclick="showToast('ميزة إضافة قصة يومية قريباً')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
-            <div class="w-14 h-14 rounded-full border-2 border-dashed border-teal-500 flex items-center justify-center text-teal-600 text-xl font-bold">+</div>
-            <span class="text-[11px] font-semibold">قصتك</span>
-          </div>
-          <div id="stories-list" class="flex items-center gap-3"></div>
-        </div>
-
-        <!-- Create Post -->
-        <div class="card p-4 space-y-3">
-          <div class="flex gap-3">
-            <div id="composer-avatar" class="w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold shrink-0"></div>
-            <textarea id="post-text" rows="2" placeholder="بم تفكر اليوم؟ شارك أصدقاءك في نديم..." class="input-field resize-none"></textarea>
-          </div>
-          <div id="post-image-preview-wrap" class="hidden relative">
-            <img id="post-image-preview" class="w-full max-h-56 object-cover rounded-xl" />
-            <button onclick="clearPostImage()" class="absolute top-2 left-2 bg-black/60 text-white rounded-full w-7 h-7 text-xs font-bold">✕</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-700">
-            <div class="flex items-center gap-2">
-              <label class="cursor-pointer text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:opacity-80">
-                🖼️ صورة
-                <input id="post-image-input" type="file" accept="image/*" class="hidden" onchange="previewPostImage(event)" />
-              </label>
-              <select id="post-category" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 outline-none">
-                <option value="عام">عام</option>
-                <option value="أخبار">أخبار</option>
-                <option value="تصميم">تصميم</option>
-                <option value="أعمال">أعمال</option>
-                <option value="تقنية">تقنية</option>
-              </select>
-            </div>
-            <button onclick="createPost()" class="btn-primary !py-1.5 !px-5 text-xs">نشر</button>
-          </div>
-        </div>
-
-        <!-- Posts List -->
-        <div id="posts-container" class="space-y-4"></div>
-      </section>
-
-      <!-- 2. SEARCH & FRIENDS VIEW -->
-      <section id="view-friends" class="hidden space-y-4">
-        <!-- Quick Sync Between Two Phones -->
-        <div class="card p-4 space-y-2.5 border-teal-200 bg-teal-50/40 dark:bg-slate-800/80">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">🔗 ربط حسابين وتبادل الطلبات/الرسائل</h3>
-          </div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300">
-            إذا لم تكن قاعدة البيانات السحابية (Firebase) مربوطة، يمكنك إرسال بطاقة حسابك وطلباتك ورسائلك لصديقك عبر واتساب أو البلوتوث ولصقها هنا لتصل فوراً:
-          </p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copySyncCard()" class="btn-primary !py-2 text-xs">📤 نسخ كود حسابي وطلباتي</button>
-            <button type="button" onclick="importSyncCardPrompt()" class="py-2 rounded-xl border border-teal-500 text-teal-700 dark:text-teal-300 text-xs font-bold hover:bg-teal-50 dark:hover:bg-slate-700">📥 لصق كود صديق</button>
-          </div>
-        </div>
-
-        <div class="card p-4 space-y-3">
-          <h2 class="text-base font-extrabold">البحث عن الأصدقاء</h2>
-          <p class="text-xs text-slate-500">ابحث بالاسم أو رقم الهاتف (مثل 774988460) أو البريد الإلكتروني أو @المعرف</p>
-          <div class="flex gap-2">
-            <input id="search-input" type="text" oninput="renderSearchUsers()" placeholder="ابحث عن صديق..." class="input-field" />
-            <button onclick="renderSearchUsers()" class="btn-primary shrink-0">بحث</button>
-          </div>
-          <div id="search-results" class="space-y-2.5 pt-2"></div>
-        </div>
-
-        <div class="card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold flex items-center justify-between">
-            <span>طلبات الصداقة الواردة</span>
-            <span id="incoming-count-pill" class="px-2 py-0.5 rounded-full text-[11px] bg-teal-100 text-teal-800">0</span>
-          </h3>
-          <div id="incoming-requests-list" class="space-y-2.5"></div>
-        </div>
-
-        <div class="card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold">أصدقائي</h3>
-          <div id="my-friends-list" class="space-y-2.5"></div>
-        </div>
-      </section>
-
-      <!-- 3. CHAT VIEW -->
-      <section id="view-chat" class="hidden space-y-3">
-        <div class="card overflow-hidden flex flex-col" style="height: calc(100vh - 170px); min-height: 420px;">
-          <!-- Chat Top Bar -->
-          <div class="p-3 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-teal-50/50 dark:bg-slate-800">
-            <div class="flex items-center gap-2.5">
-              <div id="chat-active-avatar" class="w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold text-sm">?</div>
-              <div>
-                <div id="chat-active-name" class="text-sm font-extrabold">اختر صديقاً للمحادثة</div>
-                <div id="chat-active-sub" class="text-[10px] text-emerald-600 font-bold">🔒 محادثة خاصة ومشفرة E2EE</div>
-              </div>
-            </div>
-            <select id="chat-friend-select" onchange="selectChatFriend(this.value)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 outline-none"></select>
-          </div>
-          <!-- Messages -->
-          <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-2.5"></div>
-          <!-- WhatsApp-style Emoji & Sticker Picker + Input -->
-          <div class="wa-picker border-t border-slate-100 dark:border-slate-700 p-3 relative">
-            <div id="wa-picker-panel" class="wa-picker-panel hidden">
-              <div class="wa-picker-tabs">
-                <button type="button" id="wa-tab-emoji" class="wa-tab-btn active" onclick="switchWaTab('emoji')">😊 فيسات وإيموجي</button>
-                <button type="button" id="wa-tab-sticker" class="wa-tab-btn" onclick="switchWaTab('sticker')">🎨 ملصقات عربية</button>
-                <button type="button" class="px-2 text-xs text-slate-400 font-bold" onclick="toggleWaPicker(false)">✕</button>
-              </div>
-              <div id="wa-emoji-grid" class="wa-grid-emoji"></div>
-              <div id="wa-sticker-grid" class="wa-grid-stickers hidden"></div>
-            </div>
-            <form onsubmit="sendMessage(event)" class="flex items-center gap-2">
-              <button type="button" onclick="toggleWaPicker()" title="الفيسات والملصقات" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-base hover:opacity-80">😊</button>
-              <input id="chat-input" type="text" placeholder="اكتب رسالتك أو اختر ملصقاً..." class="input-field !py-2" />
-              <button type="submit" class="btn-primary !py-2 !px-4 text-xs shrink-0">إرسال</button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. PROFILE & SETTINGS VIEW -->
-      <section id="view-profile" class="hidden space-y-4">
-        <div class="card p-5 text-center space-y-2">
-          <div id="prof-avatar" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-teal-600 to-emerald-500 text-white text-3xl font-extrabold flex items-center justify-center shadow-lg"></div>
-          <h2 id="prof-name" class="text-lg font-extrabold"></h2>
-          <p id="prof-handle" class="text-xs text-teal-600 font-bold"></p>
-          <p id="prof-contact" class="text-xs text-slate-500"></p>
-          <div class="flex justify-center gap-6 pt-3 border-t border-slate-100 dark:border-slate-700 mt-3">
-            <div><div id="prof-posts-count" class="text-base font-extrabold">0</div><div class="text-[11px] text-slate-500">منشور</div></div>
-            <div><div id="prof-friends-count" class="text-base font-extrabold">0</div><div class="text-[11px] text-slate-500">صديق</div></div>
-          </div>
-        </div>
-
-
-        <!-- Cloud Online Sync Settings Card -->
-        <div class="card p-4 space-y-3 border-teal-200 dark:border-teal-800">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300">🌐 الربط السحابي عبر الإنترنت (Firebase)</h3>
-            <span id="prof-cloud-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">محلي / جاهز للربط</span>
-          </div>
-          <p class="text-[11px] text-slate-500">
-            يمكنك لصق إعدادات مشروع Firebase (بصيغة JSON) هنا مباشرة من هاتفك دون الحاجة لتعديل الكود، ثم اضغط حفظ وإعادة تحميل.
-          </p>
-          <textarea id="cloud-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="input-field !text-[11px] font-mono" dir="ltr"></textarea>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="saveCloudConfigFromUI()" class="btn-primary text-xs py-2">💾 حفظ وتفعيل الربط</button>
-            <button type="button" onclick="clearCloudConfigFromUI()" class="py-2 rounded-xl border border-rose-300 text-rose-600 text-xs font-bold hover:bg-rose-50 dark:hover:bg-slate-700">مسح الإعدادات</button>
-          </div>
-        </div>
-
-        <div class="card p-4 space-y-3">
-          <h3 class="text-sm font-extrabold">النسخ الاحتياطي ونقل البيانات (Bluetooth / File)</h3>
-          <p class="text-xs text-slate-500">يمكنك تصدير جميع بياناتك (حسابات، أصدقاء، منشورات، رسائل) كملف JSON أو استعادتها بسهولة.</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="exportBackup()" class="btn-primary text-xs py-2.5">💾 تصدير نسخة JSON</button>
-            <label class="cursor-pointer text-center py-2.5 rounded-xl border border-teal-500 text-teal-700 dark:text-teal-300 text-xs font-bold hover:bg-teal-50 dark:hover:bg-slate-700">
-              📂 استيراد نسخة JSON
-              <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
-            </label>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 card !rounded-none sm:!rounded-t-2xl max-w-2xl mx-auto border-b-0 px-2 py-1.5 flex items-center justify-around shadow-lg">
-      <button id="nav-feed" onclick="showView('feed')" class="nav-btn active">
-        <span class="text-lg">🏠</span><span>الرئيسية</span>
-      </button>
-      <button id="nav-friends" onclick="showView('friends')" class="nav-btn">
-        <span id="friends-badge" class="badge hidden">0</span>
-        <span class="text-lg">👥</span><span>الأصدقاء</span>
-      </button>
-      <button id="nav-chat" onclick="showView('chat')" class="nav-btn">
-        <span class="text-lg">💬</span><span>الدردشة</span>
-      </button>
-      <button id="nav-profile" onclick="showView('profile')" class="nav-btn">
-        <span class="text-lg">👤</span><span>حسابي</span>
-      </button>
-    </nav>
+      <div class="field"><label>الاسم</label><input id="profileName" class="input" /></div>
+      <div class="field"><label>المعرّف (@handle)</label><input id="profileHandle" class="input" /></div>
+      <div class="field"><label>النبذة</label><textarea id="profileBio" rows="2"></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveProfile()">حفظ البيانات</button>
+    </div>
   </div>
+</div>
 
-  <!-- Firebase SDK (Compat for seamless single-file execution) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- 5. نافذة تبديل الحساب -->
+<div id="switchModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('switchModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">تبديل الحساب</div><button class="modal-close" onclick="closeModal('switchModal')">×</button></div>
+    <div class="modal-body"><div id="switchList" class="list"></div></div>
+  </div>
+</div>
 
-  <script>
-    // ========= STORAGE & DEFAULT DATA =========
-    const STORE_KEY = 'ndem_social_db_v3';
-    const SESSION_KEY = 'ndem_current_user_id';
-    const THEME_KEY = 'ndem_theme';
+<!-- 6. نافذة الأجهزة المرتبطة -->
+<div id="devicesModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('devicesModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الأجهزة المرتبطة</div><button class="modal-close" onclick="closeModal('devicesModal')">×</button></div>
+    <div class="modal-body">
+      <div id="devicesList" class="list"></div>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="addLinkedDevice()">+ ربط جهاز جديد</button>
+    </div>
+  </div>
+</div>
 
-    const DEFAULT_USERS = [
-      {
-        id: 'u_abunadeem',
-        name: 'محمد تاج الدين (أبو نديم)',
-        handle: 'abunadeem',
-        phone: '774988460',
-        email: 'mt.tagalden2020@gmail.com',
-        password: '1234',
-        avatarColor: '#0f766e',
-        bio: 'مؤسس منصة نديم | مصمم جرافيك ورائد أعمال'
-      },
-      {
-        id: 'u_saddam',
-        name: 'صدام (أبو أمجد)',
-        handle: 'saddam',
-        phone: '0500000000',
-        email: 'saddam@example.com',
-        password: '1234',
-        avatarColor: '#2563eb',
-        bio: 'جدة - من أوائل المنضمين لمنصة نديم'
-      }
-    ];
-
-    const DEFAULT_POSTS = [
-      {
-        id: 'p_welcome_1',
-        authorId: 'u_abunadeem',
-        authorName: 'محمد تاج الدين (أبو نديم)',
-        authorHandle: 'abunadeem',
-        category: 'أخبار',
-        text: 'أهلاً وسهلاً بالجميع في منصة نديم (NDEM) 🎉 تم تجهيز النسخة المحدّثة مع دعم طلبات الصداقة والقبول والدردشة والمزامنة. يمكنك البحث عني بالرقم 774988460 أو @abunadeem.',
-        image: '',
-        likes: ['u_saddam'],
-        comments: [
-          { id: 'c1', authorName: 'صدام (أبو أمجد)', text: 'ألف مبروك الانطلاقة، تصميم هادئ ومميز جداً!', time: 'الآن' }
-        ],
-        createdAt: Date.now() - 3600000
-      }
-    ];
-
-    // ========= NDEM CORE CONFIG, SCHEMA & RULES =========
-    const NDEM_CONFIG = Object.freeze({
-      appName: 'NDEM',
-      titleAr: 'نديم',
-      version: 'v8.0-online-ready',
-      storageKey: 'ndem_social_db_v3',
-      sessionKey: 'ndem_current_user_id',
-      themeKey: 'ndem_theme',
-      minPasswordLen: 4,
-      maxPostLen: 2000,
-      maxMessageLen: 2000,
-      collections: Object.freeze({
-        users: 'ndem_users',
-        requests: 'ndem_requests',
-        messages: 'ndem_messages',
-        posts: 'ndem_posts'
-      })
-    });
-
-    function normalizeDbSchema(raw) {
-      const base = (raw && typeof raw === 'object') ? raw : {};
-      const users = Array.isArray(base.users) ? base.users : [...DEFAULT_USERS];
-      const requests = Array.isArray(base.requests) ? base.requests : [];
-      const messages = Array.isArray(base.messages) ? base.messages : [];
-      const posts = Array.isArray(base.posts) ? base.posts : [...DEFAULT_POSTS];
-
-      // Ensure founder account always exists without overwriting existing edits
-      if (!users.some(u => u && u.id === 'u_abunadeem')) {
-        users.unshift({ ...DEFAULT_USERS[0] });
-      }
-
-      const dedupById = (arr) => {
-        const map = new Map();
-        arr.forEach(item => {
-          if (item && item.id) {
-            const prev = map.get(item.id);
-            map.set(item.id, prev ? Object.assign({}, prev, item) : item);
-          }
-        });
-        return Array.from(map.values());
-      };
-
-      const cleanMsgs = dedupById(messages).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      const cleanPosts = dedupById(posts).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      return {
-        schemaVersion: 7,
-        users: dedupById(users),
-        requests: dedupById(requests),
-        messages: cleanMsgs,
-        posts: cleanPosts
-      };
-    }
-
-    function loadLocalDB() {
-      try {
-        const raw = localStorage.getItem(NDEM_CONFIG.storageKey);
-        if (raw) return normalizeDbSchema(JSON.parse(raw));
-      } catch (e) {}
-      return normalizeDbSchema(null);
-    }
-
-    function saveLocalDB() {
-      try {
-        dbLocal = normalizeDbSchema(dbLocal);
-        localStorage.setItem(NDEM_CONFIG.storageKey, JSON.stringify(dbLocal));
-      } catch (e) {
-        if (typeof showToast === 'function') showToast('تعذر الحفظ المحلي (تحقق من مساحة المتصفح)');
-      }
-    }
-
-    let dbLocal = loadLocalDB();
-    let currentUser = null;
-    let activeChatFriendId = null;
-    let pendingPostImage = '';
-
-    // ========= OPTIONAL FIREBASE HOOK =========
-    // إذا أضفت إعدادات مشروع Firebase الخاصة بك هنا ستعمل المزامنة الفورية عبر الإنترنت بين جميع الهواتف
-
-    const CLOUD_CONFIG_KEY = 'ndem_firebase_config';
-    let FIREBASE_CONFIG = null; // يمكنك وضع إعداداتك هنا مباشرة أو لصقها من تبويب (حسابي)
-    (function loadSavedCloudConfig() {
-      if (FIREBASE_CONFIG) return;
-      try {
-        const savedCfg = localStorage.getItem(CLOUD_CONFIG_KEY);
-        if (savedCfg) FIREBASE_CONFIG = JSON.parse(savedCfg);
-      } catch (e) {}
-    })();
-
-    let fs = null;
-    if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
-      try {
-        firebase.initializeApp(FIREBASE_CONFIG);
-        fs = firebase.firestore();
-        document.getElementById('cloud-status-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>متصل بالسحابة الفورية (Online)</span>';
-        setupFirestoreListeners();
-      } catch (e) { fs = null; }
-    }
-
-    function setupFirestoreListeners() {
-      if (!fs) return;
-      fs.collection('ndem_users').onSnapshot(snap => {
-        snap.docChanges().forEach(ch => {
-          const u = ch.doc.data();
-          const idx = dbLocal.users.findIndex(x => x.id === u.id);
-          if (idx === -1) dbLocal.users.push(u);
-          else dbLocal.users[idx] = u;
-        });
-        saveLocalDB();
-        if (currentUser) { renderStories(); renderSearchUsers(); }
-      });
-      fs.collection('ndem_requests').onSnapshot(snap => {
-        snap.docChanges().forEach(ch => {
-          const r = ch.doc.data();
-          const idx = dbLocal.requests.findIndex(x => x.id === r.id);
-          if (ch.type === 'removed') {
-            if (idx !== -1) dbLocal.requests.splice(idx, 1);
-          } else {
-            if (idx === -1) dbLocal.requests.push(r);
-            else dbLocal.requests[idx] = r;
-          }
-        });
-        saveLocalDB();
-        if (currentUser) { renderFriendsBadge(); renderFriendsView(); renderProfileView(); }
-      });
-      fs.collection(NDEM_CONFIG.collections.messages).orderBy('createdAt', 'asc').onSnapshot(snap => {
-        snap.docChanges().forEach(ch => {
-          const m = ch.doc.data();
-          if (m && m.id && !dbLocal.messages.some(x => x.id === m.id)) dbLocal.messages.push(m);
-        });
-        saveLocalDB();
-        if (currentUser && !document.getElementById('view-chat').classList.contains('hidden')) {
-          renderChatMessages();
-        }
-      });
-      fs.collection(NDEM_CONFIG.collections.posts).orderBy('createdAt', 'desc').onSnapshot(snap => {
-        snap.docChanges().forEach(ch => {
-          const p = ch.doc.data();
-          if (!p || !p.id) return;
-          const idx = dbLocal.posts.findIndex(x => x.id === p.id);
-          if (ch.type === 'removed') {
-            if (idx !== -1) dbLocal.posts.splice(idx, 1);
-          } else if (idx === -1) {
-            dbLocal.posts.push(p);
-          } else {
-            dbLocal.posts[idx] = p;
-          }
-        });
-        saveLocalDB();
-        if (currentUser) renderPosts();
-      });
-    }
-
-    // ========= UTILITIES =========
-    function sanitize(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-    function showToast(msg) {
-      const c = document.getElementById('toast-container');
-      const t = document.createElement('div');
-      t.className = 'toast';
-      t.textContent = msg;
-      c.appendChild(t);
-      setTimeout(() => t.remove(), 2600);
-    }
-    function getInitials(name) {
-      return (name || 'ن').trim().charAt(0).toUpperCase();
-    }
-    function timeAgo(ts) {
-      const diff = Math.floor((Date.now() - ts) / 1000);
-      if (diff < 60) return 'الآن';
-      if (diff < 3600) return `منذ ${Math.floor(diff/60)} د`;
-      if (diff < 86400) return `منذ ${Math.floor(diff/3600)} س`;
-      return new Date(ts).toLocaleDateString('ar-YE');
-    }
-    function toggleTheme() {
-      document.documentElement.classList.toggle('dark');
-      localStorage.setItem(NDEM_CONFIG.themeKey, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-    }
-    function togglePass(id) {
-      const el = document.getElementById(id);
-      el.type = el.type === 'password' ? 'text' : 'password';
-    }
-    function normPhone(p) {
-      return String(p || '').replace(/\D/g, '');
-    }
-
-    // ========= AUTH =========
-    function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-      document.getElementById('register-form').classList.toggle('hidden', isLogin);
-      document.getElementById('tab-login').className = isLogin ? 'py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition' : 'py-2 rounded-lg text-sm font-bold text-slate-500 transition';
-      document.getElementById('tab-register').className = !isLogin ? 'py-2 rounded-lg text-sm font-bold bg-white text-teal-700 shadow-sm transition' : 'py-2 rounded-lg text-sm font-bold text-slate-500 transition';
-      document.getElementById('auth-alert').classList.add('hidden');
-    }
-    function showAuthAlert(msg, isSuccess = false) {
-      const el = document.getElementById('auth-alert');
-      el.className = `mb-4 p-3 rounded-xl text-xs font-bold text-center ${isSuccess ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-    function handleLogin(e) {
-      e.preventDefault();
-      const rawIden = document.getElementById('login-identifier').value.trim();
-      const iden = rawIden.toLowerCase().replace(/^@/, '');
-      const idenDigits = normPhone(rawIden);
-      const pass = document.getElementById('login-password').value.trim();
-      const matched = dbLocal.users.filter(u => {
-        const uDigits = normPhone(u.phone);
-        const phoneMatch = idenDigits.length >= 6 && uDigits && (uDigits === idenDigits || uDigits.endsWith(idenDigits) || idenDigits.endsWith(uDigits));
-        return phoneMatch ||
-          (u.email && u.email.trim().toLowerCase() === iden) ||
-          (u.handle && u.handle.trim().toLowerCase().replace(/^@/, '') === iden) ||
-          (u.name && u.name.trim().toLowerCase() === iden);
-      });
-      if (!matched.length) return showAuthAlert('لم يتم العثور على هذا الحساب. أنشئ حساباً جديداً أولاً.');
-      const user = matched.find(u => String(u.password || '').trim() === pass);
-      if (!user) return showAuthAlert('كلمة المرور غير صحيحة.');
-      loginAs(user);
-    }
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const phone = document.getElementById('reg-phone').value.trim();
-      const email = document.getElementById('reg-email').value.trim().toLowerCase();
-      let handle = document.getElementById('reg-handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
-      const password = document.getElementById('reg-password').value.trim();
-      if (!name || password.length < 4) return showAuthAlert('يرجى إدخال الاسم وكلمة مرور من 4 أحرف على الأقل.');
-      if (!handle) handle = 'user_' + Math.floor(1000 + Math.random() * 9000);
-      const exists = dbLocal.users.find(u => (phone && u.phone === phone) || (email && u.email === email));
-      if (exists) return showAuthAlert('هذا الرقم أو البريد مسجل مسبقاً، جرب تسجيل الدخول.');
-      const newUser = {
-        id: 'u_' + Date.now(),
-        name, handle, phone, email, password,
-        avatarColor: ['#0f766e','#2563eb','#7c3aed','#db2777','#d97706'][Math.floor(Math.random()*5)],
-        bio: 'عضو جديد في منصة نديم'
-      };
-      dbLocal.users.push(newUser);
-      saveLocalDB();
-      if (fs) fs.collection('ndem_users').doc(newUser.id).set(newUser).catch(()=>{});
-      showToast('تم إنشاء حسابك بنجاح! مرحباً بك في نديم');
-      loginAs(newUser);
-    }
-    function quickLoginAbuNadeem() {
-      const u = dbLocal.users.find(x => x.id === 'u_abunadeem') || DEFAULT_USERS[0];
-      loginAs(u);
-    }
-    function loginAs(user) {
-      currentUser = user;
-      localStorage.setItem(NDEM_CONFIG.sessionKey, user.id);
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('main-app').classList.remove('hidden');
-      document.getElementById('header-user-name').textContent = `${user.name} (@${user.handle})`;
-      document.getElementById('composer-avatar').textContent = getInitials(user.name);
-      renderAll();
-    }
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem(NDEM_CONFIG.sessionKey);
-      document.getElementById('main-app').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      showToast('تم تسجيل الخروج بنجاح');
-    }
-    function copyMyInvite() {
-      if (!currentUser) return;
-      const txt = `ابحث عني في تطبيق نديم (NDEM):
-الاسم: ${currentUser.name}
-المعرف: @${currentUser.handle}
-الهاتف: ${currentUser.phone || '-'}
-البريد: ${currentUser.email || '-'}`;
-      navigator.clipboard?.writeText(txt).then(() => showToast('تم نسخ بيانات حسابك لمشاركتها!')).catch(() => prompt('انسخ بياناتك:', txt));
-    }
-
-    // ========= SYNC CARD (Account + Friend Requests + Messages) =========
-    function copySyncCard() {
-      if (!currentUser) return;
-      const myReqs = dbLocal.requests.filter(r => r.fromId === currentUser.id || r.toId === currentUser.id);
-      const myMsgs = dbLocal.messages.filter(m => m.fromId === currentUser.id || m.toId === currentUser.id);
-      const payload = { type: 'NDEM_SYNC_V5', user: currentUser, requests: myReqs, messages: myMsgs };
-      const code = 'NDEM:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      navigator.clipboard?.writeText(code)
-        .then(() => showToast('تم نسخ كود حسابك وطلباتك ورسائلك! أرسله لصديقك'))
-        .catch(() => prompt('انسخ هذا الكود وأرسله لصديقك:', code));
-    }
-    function importSyncCardPrompt() {
-      const code = prompt('ألصق كود صديقك الذي يبدأ بـ NDEM:');
-      if (!code) return;
-      try {
-        const clean = code.trim().replace(/^NDEM:/, '');
-        const payload = JSON.parse(decodeURIComponent(escape(atob(clean))));
-        if (!payload.user || !payload.user.id) throw new Error('bad');
-        const idx = dbLocal.users.findIndex(u => u.id === payload.user.id);
-        if (idx === -1) dbLocal.users.push(payload.user);
-        else dbLocal.users[idx] = payload.user;
-        if (Array.isArray(payload.requests)) {
-          payload.requests.forEach(r => {
-            const exists = dbLocal.requests.find(x => x.id === r.id);
-            if (!exists) dbLocal.requests.push(r);
-            else if (r.status === 'accepted') exists.status = 'accepted';
-          });
-        }
-        if (Array.isArray(payload.messages)) {
-          payload.messages.forEach(m => {
-            if (!dbLocal.messages.some(x => x.id === m.id)) dbLocal.messages.push(m);
-          });
-          dbLocal.messages.sort((a, b) => a.createdAt - b.createdAt);
-        }
-        saveLocalDB();
-        renderFriendsView();
-        renderFriendsBadge();
-        renderStories();
-        if (!document.getElementById('view-chat').classList.contains('hidden')) renderChatView();
-        showToast('تمت مزامنة حساب ' + payload.user.name + ' وطلباته ورسائله بنجاح!');
-      } catch (err) {
-        showToast('الكود غير صحيح، تأكد من نسخه كاملاً');
-      }
-    }
-
-    // ========= VIEWS =========
-    function showView(name) {
-      ['feed','friends','chat','profile'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== name);
-        document.getElementById(`nav-${v}`).classList.toggle('active', v === name);
-      });
-      if (name === 'friends') renderFriendsView();
-      if (name === 'chat') renderChatView();
-      if (name === 'profile') renderProfileView();
-    }
-
-    function renderAll() {
-      renderStories();
-      renderPosts();
-      renderFriendsBadge();
-      renderProfileView();
-    }
-
-    // ========= STORIES & POSTS =========
-    function renderStories() {
-      const wrap = document.getElementById('stories-list');
-      wrap.innerHTML = dbLocal.users.map(u => `
-        <div onclick="showToast('قصة ${sanitize(u.name)}: أهلاً بكم في نديم ✨')" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
-          <div class="story-ring"><div class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center font-extrabold text-teal-700">${getInitials(u.name)}</div></div>
-          <span class="text-[11px] font-semibold max-w-[60px] truncate">${sanitize(u.name.split(' ')[0])}</span>
+<!-- 7. نافذة الشكل والمظهر -->
+<div id="themeModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('themeModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الشكل والمظهر</div><button class="modal-close" onclick="closeModal('themeModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field">
+        <label>الوضع</label>
+        <select id="themeSelect" onchange="applyTheme(this.value)">
+          <option value="light">فاتح</option>
+          <option value="dark">داكن</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>اللون الأساسي</label>
+        <div class="row">
+          <button class="btn" style="background:#0f766e;color:#fff;" onclick="applyAccent('#0f766e')">أخضر نديم</button>
+          <button class="btn" style="background:#2563eb;color:#fff;" onclick="applyAccent('#2563eb')">أزرق</button>
+          <button class="btn" style="background:#7c3aed;color:#fff;" onclick="applyAccent('#7c3aed')">بنفسجي</button>
+          <button class="btn" style="background:#be123c;color:#fff;" onclick="applyAccent('#be123c')">عنابي</button>
         </div>
-      `).join('');
-    }
-    function previewPostImage(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        pendingPostImage = ev.target.result;
-        document.getElementById('post-image-preview').src = pendingPostImage;
-        document.getElementById('post-image-preview-wrap').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-    function clearPostImage() {
-      pendingPostImage = '';
-      document.getElementById('post-image-input').value = '';
-      document.getElementById('post-image-preview-wrap').classList.add('hidden');
-    }
-    function createPost() {
-      const text = document.getElementById('post-text').value.trim();
-      const category = document.getElementById('post-category').value;
-      if (!text && !pendingPostImage) return showToast('اكتب شيئاً أو أرفق صورة للنشر');
-      if (text.length > NDEM_CONFIG.maxPostLen) return showToast('المنشور أطول من الحد المسموح (2000 حرف)');
-      const post = {
-        id: 'p_' + Date.now(),
-        authorId: currentUser.id,
-        authorName: currentUser.name,
-        authorHandle: currentUser.handle,
-        category, text,
-        image: pendingPostImage,
-        likes: [], comments: [],
-        createdAt: Date.now()
-      };
-      dbLocal.posts.unshift(post);
-      saveLocalDB();
-      if (fs) fs.collection(NDEM_CONFIG.collections.posts).doc(post.id).set(post).catch(()=>{});
-      document.getElementById('post-text').value = '';
-      clearPostImage();
-      renderPosts();
-      renderProfileView();
-      showToast('تم نشر منشورك بنجاح');
-    }
-    function toggleLike(postId) {
-      const p = dbLocal.posts.find(x => x.id === postId);
-      if (!p) return;
-      const idx = p.likes.indexOf(currentUser.id);
-      if (idx === -1) p.likes.push(currentUser.id); else p.likes.splice(idx, 1);
-      saveLocalDB();
-      renderPosts();
-    }
-    function addComment(postId) {
-      const inp = document.getElementById(`cinput-${postId}`);
-      const txt = inp.value.trim();
-      if (!txt) return;
-      if (txt.length > NDEM_CONFIG.maxMessageLen) return showToast('الرسالة أطول من الحد المسموح (2000 حرف)');
-      const p = dbLocal.posts.find(x => x.id === postId);
-      if (!p) return;
-      p.comments.push({ id: 'c_' + Date.now(), authorName: currentUser.name, text: txt, time: 'الآن' });
-      saveLocalDB();
-      renderPosts();
-    }
-    function deletePost(postId) {
-      dbLocal.posts = dbLocal.posts.filter(x => x.id !== postId);
-      saveLocalDB();
-      if (fs) fs.collection(NDEM_CONFIG.collections.posts).doc(postId).delete().catch(()=>{});
-      renderPosts();
-      renderProfileView();
-      showToast('تم حذف المنشور');
-    }
-    function renderPosts() {
-      const c = document.getElementById('posts-container');
-      if (!dbLocal.posts.length) {
-        c.innerHTML = '<div class="card p-8 text-center text-xs text-slate-400">لا توجد منشورات بعد. كن أول من ينشر!</div>';
-        return;
-      }
-      c.innerHTML = dbLocal.posts.map(p => {
-        const liked = p.likes.includes(currentUser.id);
-        return `
-          <article class="card p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-full bg-teal-700 text-white flex items-center justify-center font-bold">${getInitials(p.authorName)}</div>
-                <div>
-                  <div class="text-sm font-extrabold">${sanitize(p.authorName)}</div>
-                  <div class="text-[11px] text-slate-400">@${sanitize(p.authorHandle)} · ${timeAgo(p.createdAt)} · <span class="text-teal-600 font-bold">${sanitize(p.category)}</span></div>
-                </div>
-              </div>
-              ${p.authorId === currentUser.id ? `<button onclick="deletePost('${p.id}')" class="text-xs text-rose-500 font-bold">حذف</button>` : ''}
-            </div>
-            <p class="text-sm leading-relaxed whitespace-pre-wrap">${sanitize(p.text)}</p>
-            ${p.image ? `<img src="${p.image}" class="w-full max-h-72 object-cover rounded-xl" />` : ''}
-            <div class="flex items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-700 text-xs font-bold">
-              <button onclick="toggleLike('${p.id}')" class="flex items-center gap-1 ${liked ? 'text-rose-500' : 'text-slate-500'}">
-                ${liked ? '❤️' : '🤍'} <span>${p.likes.length} إعجاب</span>
-              </button>
-              <span class="text-slate-500">💬 ${p.comments.length} تعليق</span>
-            </div>
-            <div class="space-y-2 pt-1">
-              ${p.comments.map(cm => `
-                <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3 py-2 text-xs">
-                  <span class="font-extrabold text-teal-700 dark:text-teal-400">${sanitize(cm.authorName)}:</span>
-                  <span>${sanitize(cm.text)}</span>
-                </div>
-              `).join('')}
-              <div class="flex gap-2">
-                <input id="cinput-${p.id}" type="text" placeholder="أضف تعليقاً..." class="input-field !py-1.5 !text-xs" onkeydown="if(event.key==='Enter') addComment('${p.id}')" />
-                <button onclick="addComment('${p.id}')" class="btn-primary !py-1.5 !px-3 text-xs">إرسال</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
+      </div>
+    </div>
+  </div>
+</div>
 
-    // ========= FRIENDS & REQUESTS =========
-    function getFriendsList() {
-      return dbLocal.requests
-        .filter(r => r.status === 'accepted' && (r.fromId === currentUser.id || r.toId === currentUser.id))
-        .map(r => {
-          const otherId = r.fromId === currentUser.id ? r.toId : r.fromId;
-          return dbLocal.users.find(u => u.id === otherId);
-        }).filter(Boolean);
-    }
-    function getRelationStatus(otherId) {
-      const r = dbLocal.requests.find(x => (x.fromId === currentUser.id && x.toId === otherId) || (x.fromId === otherId && x.toId === currentUser.id));
-      if (!r) return { type: 'none' };
-      if (r.status === 'accepted') return { type: 'friends', req: r };
-      if (r.fromId === currentUser.id) return { type: 'sent', req: r };
-      return { type: 'incoming', req: r };
-    }
-    function sendFriendRequest(toId) {
-      if (dbLocal.requests.some(r => (r.fromId === currentUser.id && r.toId === toId) || (r.fromId === toId && r.toId === currentUser.id))) return;
-      const req = { id: 'r_' + Date.now(), fromId: currentUser.id, toId, status: 'pending', createdAt: Date.now() };
-      dbLocal.requests.push(req);
-      saveLocalDB();
-      if (fs) fs.collection('ndem_requests').doc(req.id).set(req).catch(()=>{});
-      renderFriendsView();
-      renderFriendsBadge();
-      showToast('تم إرسال طلب الصداقة بنجاح');
-    }
-    function respondRequest(reqId, accept) {
-      const r = dbLocal.requests.find(x => x.id === reqId);
-      if (!r) return;
-      if (accept) {
-        r.status = 'accepted';
-        if (fs) fs.collection('ndem_requests').doc(r.id).set(r).catch(()=>{});
-      } else {
-        dbLocal.requests = dbLocal.requests.filter(x => x.id !== reqId);
-        if (fs) fs.collection('ndem_requests').doc(reqId).delete().catch(()=>{});
-      }
-      saveLocalDB();
-      renderFriendsView();
-      renderFriendsBadge();
-      renderProfileView();
-      showToast(accept ? 'تم قبول الصداقة! يمكنكما الدردشة الآن' : 'تم رفض الطلب');
-    }
-    function renderFriendsBadge() {
-      const count = dbLocal.requests.filter(r => r.toId === currentUser.id && r.status === 'pending').length;
-      const b = document.getElementById('friends-badge');
-      b.textContent = count;
-      b.classList.toggle('hidden', count === 0);
-    }
-    function renderSearchUsers() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase().replace(/^@/, '');
-      const wrap = document.getElementById('search-results');
-      const users = dbLocal.users.filter(u => u.id !== currentUser.id && (!q ||
-        u.name.toLowerCase().includes(q) ||
-        (u.handle || '').toLowerCase().includes(q) ||
-        (u.phone || '').includes(q) ||
-        (u.email || '').toLowerCase().includes(q)
-      ));
-      if (!users.length) {
-        wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-3">لم يتم العثور على مستخدم مطابق</div>';
-        return;
-      }
-      wrap.innerHTML = users.map(u => {
-        const rel = getRelationStatus(u.id);
-        let btn = '';
-        if (rel.type === 'none') btn = `<button onclick="sendFriendRequest('${u.id}')" class="btn-primary !py-1.5 !px-3 text-xs">طلب صداقة</button>`;
-        else if (rel.type === 'sent') btn = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">تم الإرسال</span>`;
-        else if (rel.type === 'incoming') btn = `<button onclick="respondRequest('${rel.req.id}', true)" class="btn-primary !py-1.5 !px-3 text-xs !bg-emerald-600">قبول</button>`;
-        else btn = `<button onclick="openChatWith('${u.id}')" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700">مراسلة 💬</button>`;
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-full text-white font-bold flex items-center justify-center" style="background:${u.avatarColor||'#0f766e'}">${getInitials(u.name)}</div>
-              <div>
-                <div class="text-xs font-extrabold">${sanitize(u.name)}</div>
-                <div class="text-[11px] text-slate-400">@${sanitize(u.handle)} ${u.phone ? '· '+sanitize(u.phone) : ''}</div>
-              </div>
-            </div>
-            ${btn}
-          </div>
-        `;
-      }).join('');
-    }
-    function renderFriendsView() {
-      renderSearchUsers();
-      const incoming = dbLocal.requests.filter(r => r.toId === currentUser.id && r.status === 'pending');
-      document.getElementById('incoming-count-pill').textContent = incoming.length;
-      const inWrap = document.getElementById('incoming-requests-list');
-      inWrap.innerHTML = incoming.length ? incoming.map(r => {
-        const u = dbLocal.users.find(x => x.id === r.fromId);
-        if (!u) return '';
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-teal-50/60 dark:bg-slate-800">
-            <div class="text-xs font-extrabold">${sanitize(u.name)} <span class="text-slate-400 font-normal">(@${sanitize(u.handle)})</span></div>
-            <div class="flex gap-1.5">
-              <button onclick="respondRequest('${r.id}', true)" class="btn-primary !py-1 !px-3 text-xs">قبول</button>
-              <button onclick="respondRequest('${r.id}', false)" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">رفض</button>
-            </div>
-          </div>
-        `;
-      }).join('') : '<div class="text-xs text-slate-400 text-center py-2">لا توجد طلبات صداقة واردة</div>';
+<!-- 8. نافذة الرسائل الجماعية -->
+<div id="broadcastModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('broadcastModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الرسائل الجماعية</div><button class="modal-close" onclick="closeModal('broadcastModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label>نص الرسالة لجميع الأصدقاء</label><textarea id="broadcastText" rows="3" placeholder="اكتب رسالة جماعية..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="sendBroadcast()">إرسال للجميع</button>
+    </div>
+  </div>
+</div>
 
-      const friends = getFriendsList();
-      const fWrap = document.getElementById('my-friends-list');
-      fWrap.innerHTML = friends.length ? friends.map(u => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full text-white font-bold flex items-center justify-center" style="background:${u.avatarColor||'#0f766e'}">${getInitials(u.name)}</div>
-            <div class="text-xs font-extrabold">${sanitize(u.name)}</div>
-          </div>
-          <button onclick="openChatWith('${u.id}')" class="btn-primary !py-1.5 !px-3 text-xs">دردشة</button>
+<!-- 9. نافذة المناسبات -->
+<div id="eventsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('eventsModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">المناسبات</div><button class="modal-close" onclick="closeModal('eventsModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field"><input id="eventTitle" class="input" placeholder="عنوان المناسبة" /></div>
+      <div class="field"><input id="eventDate" type="date" class="input" /></div>
+      <button class="btn btn-primary" onclick="addEvent()">إضافة مناسبة</button>
+      <div id="eventsList" class="list" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. نافذة الإشعارات -->
+<div id="notificationsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('notificationsModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الإشعارات</div><button class="modal-close" onclick="closeModal('notificationsModal')">×</button></div>
+    <div class="modal-body">
+      <label class="row" style="cursor:pointer;">
+        <input type="checkbox" id="notifToggle" onchange="toggleNotifications(this.checked)" />
+        <span>تفعيل إشعارات الرسائل والمجموعات والحالات</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- 11. نافذة الوصول -->
+<div id="accessModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('accessModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الوصول وحجم الخط</div><button class="modal-close" onclick="closeModal('accessModal')">×</button></div>
+    <div class="modal-body">
+      <div class="row">
+        <button class="btn btn-light" onclick="setFontSize('13px')">صغير</button>
+        <button class="btn btn-primary" onclick="setFontSize('15px')">عادي</button>
+        <button class="btn btn-light" onclick="setFontSize('18px')">كبير</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12. نافذة لغة التطبيق -->
+<div id="langModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('langModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">لغة التطبيق</div><button class="modal-close" onclick="closeModal('langModal')">×</button></div>
+    <div class="modal-body">
+      <div class="row">
+        <button class="btn btn-primary" onclick="setLanguage('ar')">العربية</button>
+        <button class="btn btn-light" onclick="setLanguage('en')">English</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 13. نافذة ربط الحساب بحسابات التواصل الاجتماعي -->
+<div id="socialModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('socialModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">ربط حسابات التواصل الاجتماعي</div><button class="modal-close" onclick="closeModal('socialModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label>واتساب</label><input id="socWhatsapp" class="input" placeholder="رقم أو رابط" /></div>
+      <div class="field"><label>فيسبوك</label><input id="socFacebook" class="input" placeholder="رابط الحساب" /></div>
+      <div class="field"><label>إنستغرام</label><input id="socInstagram" class="input" placeholder="@username" /></div>
+      <div class="field"><label>تيليجرام</label><input id="socTelegram" class="input" placeholder="@username" /></div>
+      <div class="field"><label>يوتيوب</label><input id="socYoutube" class="input" placeholder="رابط القناة" /></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveSocialLinks()">حفظ الروابط</button>
+    </div>
+  </div>
+</div>
+
+<!-- 14. نافذة الملاحظات -->
+<div id="notesModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('notesModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الملاحظات</div><button class="modal-close" onclick="closeModal('notesModal')">×</button></div>
+    <div class="modal-body">
+      <div class="field"><textarea id="noteInput" rows="2" placeholder="اكتب ملاحظة جديدة..."></textarea></div>
+      <button class="btn btn-primary" onclick="addNote()">حفظ الملاحظة</button>
+      <div id="notesList" class="list" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 15. نافذة دعوة صديق -->
+<div id="inviteModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('inviteModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">دعوة صديق</div><button class="modal-close" onclick="closeModal('inviteModal')">×</button></div>
+    <div class="modal-body">
+      <p>شارك هذا النص لدعوة أصدقائك إلى منصة نديم:</p>
+      <textarea id="inviteText" rows="3" readonly>أهلاً بك! انضم إليّ في منصة نديم (NDEM) للتواصل والدردشة والمجموعات. يمكنك البحث عني بـ @abunadeem أو رقم 774988460</textarea>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="copyInvite()">نسخ الدعوة</button>
+    </div>
+  </div>
+</div>
+
+<!-- 16. نافذة الاشتراكات -->
+<div id="subsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('subsModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">الاشتراكات</div><button class="modal-close" onclick="closeModal('subsModal')">×</button></div>
+    <div class="modal-body">
+      <div class="card" style="margin-bottom:10px;"><strong>الباقة المجانية (الحالية)</strong><div class="cell-sub">دردشات، حالات، قروبات، نسخ احتياطي JSON</div></div>
+      <div class="card"><strong>باقة نديم بلس</strong><div class="cell-sub">مساحة حالات موسّعة، قروبات غير محدودة، نسخ سحابي</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 17. نافذة المساعدة -->
+<div id="helpModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('helpModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">المساعدة والدعم</div><button class="modal-close" onclick="closeModal('helpModal')">×</button></div>
+    <div class="modal-body">
+      <p>للحفاظ على بياناتك، استخدم زر <strong>تصدير</strong> دورياً لحفظ ملف JSON على الجوال.</p>
+      <p>جميع التحديثات متوافقة مع <code>schemaVersion: 7</code> ولا تمسح بيانات النسخ السابقة.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- نافذة خصوصية الحالة العامة -->
+<div id="statusPrivacyModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('statusPrivacyModal')">
+  <div class="modal-window">
+    <div class="modal-header"><div style="font-weight:700;">🔒 خصوصية الحالة</div><button class="modal-close" onclick="closeModal('statusPrivacyModal')">×</button></div>
+    <div class="modal-body">
+      <div class="privacy-box">
+        <div class="field" style="margin-bottom:0;">
+          <label>من يمكنه مشاهدة حالاتي</label>
+          <select id="globalStatusPrivacyMode" onchange="toggleStatusPrivacyContacts('globalStatusPrivacyMode','globalStatusContactsWrap')">
+            <option value="contacts">جهات اتصالي</option>
+            <option value="except">جهات اتصالي باستثناء...</option>
+            <option value="only">المشاركة فقط مع...</option>
+          </select>
         </div>
-      `).join('') : '<div class="text-xs text-slate-400 text-center py-2">أضف أصدقاءك من مربع البحث أعلاه لتبدأ الدردشة معهم</div>';
-    }
+        <div id="globalStatusContactsWrap" style="display:none;">
+          <div id="globalStatusContactsList" class="contact-check-list"></div>
+        </div>
+        <label class="toggle-row">
+          <span>السماح بمشاركة الحالة</span>
+          <input type="checkbox" id="globalStatusAllowShare" checked />
+        </label>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveGlobalStatusPrivacy()">حفظ إعدادات الخصوصية</button>
+    </div>
+  </div>
+</div>
 
-    // ========= CHAT =========
-    function openChatWith(friendId) {
-      activeChatFriendId = friendId;
-      showView('chat');
-    }
-    function selectChatFriend(friendId) {
-      activeChatFriendId = friendId;
-      renderChatMessages();
-    }
-    function renderChatView() {
-      const friends = getFriendsList();
-      const sel = document.getElementById('chat-friend-select');
-      sel.innerHTML = friends.length
-        ? friends.map(f => `<option value="${f.id}">${sanitize(f.name)}</option>`).join('')
-        : '<option value="">لا يوجد أصدقاء بعد</option>';
-      if (friends.length && (!activeChatFriendId || !friends.some(f => f.id === activeChatFriendId))) {
-        activeChatFriendId = friends[0].id;
+<!-- نافذة المكالمة الجارية -->
+<div id="activeCallModal" class="modal-backdrop">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div id="activeCallTitle" style="font-weight:700;">مكالمة</div>
+      <button class="modal-close" onclick="endActiveCall()">×</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <video id="callVideoPreview" class="call-video-stage" autoplay muted playsinline></video>
+      <div id="callAvatarPreview" style="margin:12px auto;"></div>
+      <div id="callPeerName" style="font-weight:800;font-size:1.1rem;margin-bottom:4px;"></div>
+      <div id="callTimerLabel" style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">جاري الاتصال...</div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-light" onclick="toggleCallMute()" id="callMuteBtn">🔇 كتم</button>
+        <button class="btn btn-danger" onclick="endActiveCall()">📵 إنهاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- شريط التفاعل بالفيسات والملصقات التعبيرية عند الضغط المستمر -->
+<div id="reactionPopover" class="reaction-popover" role="dialog" aria-label="تفاعل">
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('👍')">👍</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('❤️')">❤️</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('😂')">😂</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('😍')">😍</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('😮')">😮</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('😢')">😢</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('🙏')">🙏</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('🔥')">🔥</button>
+  <button type="button" class="react-opt-btn" onclick="applyMessageReaction('🎉')">🎉</button>
+</div>
+
+
+<!-- بوابة تسجيل الدخول الاختيارية لحماية الحسابات (متوافقة مع الحسابات السابقة) -->
+<div id="ndemAuthGate">
+  <div class="ndem-auth-card">
+    <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px;">🔐 تسجيل الدخول إلى منصة نديم</div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">أدخل رقم الهاتف أو المعرّف أو البريد وكلمة المرور لحسابك أو حسابات المنضمين السابقين.</div>
+    <div class="field"><label>الهاتف / المعرّف / البريد</label><input id="authIdInput" class="input" placeholder="774988460 أو abunadeem" /></div>
+    <div class="field"><label>كلمة المرور</label><input id="authPassInput" type="password" class="input" placeholder="••••" onkeydown="if(event.key==='Enter') submitNdemLogin()" /></div>
+    <div class="row" style="justify-content:space-between;">
+      <button type="button" class="btn btn-primary" onclick="submitNdemLogin()">دخول</button>
+      <button type="button" class="btn btn-light" onclick="closeNdemAuthGate()">متابعة بالحساب الحالي</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- نافذة تصوير الكاميرا والفيديو (أمامية / خلفية) -->
+<div id="mediaCaptureModal" class="modal-backdrop" onclick="if(event.target===this) closeMediaCaptureModal()">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div id="captureModalTitle" style="font-weight:700;">📷 الكاميرا</div>
+      <button class="modal-close" onclick="closeMediaCaptureModal()">×</button>
+    </div>
+    <div class="modal-body cam-stage-box">
+      <div class="row" style="justify-content:center;">
+        <button type="button" class="btn btn-light" id="camFacingBackBtn" onclick="switchCameraFacing('environment')">📷 خلفية</button>
+        <button type="button" class="btn btn-light" id="camFacingFrontBtn" onclick="switchCameraFacing('user')">🤳 أمامية</button>
+        <select id="captureQualitySelect" class="quality-select">
+          <option value="normal">دقة عادية</option>
+          <option value="hd" selected>دقة HD</option>
+          <option value="4k">دقة 4K</option>
+        </select>
+      </div>
+      <video id="captureVideoPreview" class="cam-video-el" style="display:block;" autoplay muted playsinline></video>
+      <div id="captureStatusText" style="font-size:0.82rem;color:var(--muted);">جاري تشغيل الكاميرا...</div>
+      <div class="row" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" id="captureSnapBtn" onclick="takePhotoFromCamera()">📸 التقاط وإرسال</button>
+        <button type="button" class="btn btn-danger" id="captureRecBtn" style="display:none;" onclick="toggleVideoCapture()">⏺️ بدء تصوير الفيديو</button>
+        <button type="button" class="btn btn-light" onclick="closeMediaCaptureModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- قائمة خيارات الرسالة (نسخ / تعديل / تمييز بنجمة / حذف لي / حذف من الجميع) -->
+<div id="msgActionsSheet" class="msg-actions-sheet" role="menu" aria-label="خيارات الرسالة">
+  <button type="button" class="msg-action-btn" id="maReactBtn" onclick="openReactionFromActions()">😊 تفاعل</button>
+  <button type="button" class="msg-action-btn" id="maReplyBtn" onclick="replyFromActions()">↩️ رد على الرسالة</button>
+  <button type="button" class="msg-action-btn" id="maCopyBtn" onclick="copyFromActions()">📋 نسخ النص</button>
+  <button type="button" class="msg-action-btn" id="maStarBtn" onclick="toggleStarFromActions()">⭐ تمييز بنجمة</button>
+  <button type="button" class="msg-action-btn" id="maEditBtn" onclick="editFromActions()">✏️ تعديل النص</button>
+  <button type="button" class="msg-action-btn" id="maDelMeBtn" onclick="deleteFromActions('me')">🗑️ حذف من صفحتي فقط</button>
+  <button type="button" class="msg-action-btn danger" id="maDelAllBtn" onclick="deleteFromActions('all')">⛔ حذف من الجميع</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'ndem_state_v7';
+const DEFAULT_DATA = {
+  "schemaVersion": 7,
+  "users": [
+    {
+      "id": "u_abunadeem",
+      "name": "محمد تاج الدين (أبو نديم)",
+      "handle": "abunadeem",
+      "phone": "774988460",
+      "email": "mt.tagalden2020@gmail.com",
+      "password": "1234",
+      "avatarColor": "#0f766e",
+      "avatar": "",
+      "bio": "مؤسس منصة نديم | مصمم جرافيك ورائد أعمال",
+      "socialLinks": {
+        "whatsapp": "",
+        "facebook": "",
+        "instagram": "",
+        "x": "",
+        "telegram": "",
+        "youtube": ""
       }
-      if (activeChatFriendId) sel.value = activeChatFriendId;
-      renderChatMessages();
+    },
+    {
+      "id": "u_saddam",
+      "name": "صدام (أبو أمجد)",
+      "handle": "saddam",
+      "phone": "0500000000",
+      "email": "saddam@example.com",
+      "password": "1234",
+      "avatarColor": "#2563eb",
+      "avatar": "",
+      "bio": "جدة - من أوائل المنضمين لمنصة نديم"
+    },
+    {
+      "id": "u_1798529215422",
+      "name": "نهى أحمد",
+      "handle": "noha",
+      "phone": "776374995",
+      "email": "nohaalharazi2050@gmail.com",
+      "password": "z776374995a",
+      "avatarColor": "#d97706",
+      "avatar": "",
+      "bio": "عضو جديد في منصة نديم"
     }
-    function renderChatMessages() {
-      const box = document.getElementById('chat-messages');
-      const friend = dbLocal.users.find(u => u.id === activeChatFriendId);
-      if (!friend) {
-        document.getElementById('chat-active-name').textContent = 'اختر صديقاً للمحادثة';
-        document.getElementById('chat-active-avatar').textContent = '?';
-        box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400 text-center p-6">اقبل طلبات الصداقة أو أرسل طلب صداقة من تبويب الأصدقاء لتبدأ الدردشة</div>';
-        return;
+  ],
+  "requests": [
+    {
+      "id": "r_1798529485276",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "status": "accepted",
+      "createdAt": 1798529485276
+    }
+  ],
+  "messages": [
+    {
+      "id": "m_1798529643698",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "السلام عليكم",
+      "createdAt": 1798529643698
+    },
+    {
+      "id": "m_1798529652275",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "بسم الله الرحمن الرحيم",
+      "createdAt": 1798529652275
+    },
+    {
+      "id": "m_1798531757271",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "😍",
+      "createdAt": 1798531757271
+    },
+    {
+      "id": "m_1798537681879",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "g",
+      "createdAt": 1798537681879
+    },
+    {
+      "id": "m_1798537692665",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "الوووو",
+      "createdAt": 1798537692665
+    },
+    {
+      "id": "m_1798537716969",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "text": "الووو",
+      "createdAt": 1798537716969
+    },
+    {
+      "id": "m_1798537847861",
+      "fromId": "u_abunadeem",
+      "toId": "u_1798529215422",
+      "type": "sticker",
+      "stickerEmoji": "😂",
+      "text": "ضحكتني والله",
+      "createdAt": 1798537847861
+    }
+  ],
+  "posts": [
+    {
+      "id": "p_1798496539822",
+      "authorId": "u_abunadeem",
+      "authorName": "محمد تاج الدين (أبو نديم)",
+      "authorHandle": "abunadeem",
+      "category": "عام",
+      "text": "بتجهيز هذه المنصة",
+      "image": "",
+      "likes": [],
+      "comments": [],
+      "createdAt": 1798496539823
+    },
+    {
+      "id": "p_welcome_1",
+      "authorId": "u_abunadeem",
+      "authorName": "محمد تاج الدين (أبو نديم)",
+      "authorHandle": "abunadeem",
+      "category": "أخبار",
+      "text": "أهلاً وسهلاً بالجميع في منصة نديم (NDEM) 🎉 تم تجهيز النسخة المحدّثة مع دعم طلبات الصداقة والقبول والدردشة والمزامنة. يمكنك البحث عني بالرقم 774988460 أو @abunadeem.",
+      "image": "",
+      "likes": [
+        "u_saddam"
+      ],
+      "comments": [
+        {
+          "id": "c1",
+          "authorName": "صدام (أبو أمجد)",
+          "text": "ألف مبروك الانطلاقة، تصميم هادئ ومميز جداً!",
+          "time": "الآن"
+        }
+      ],
+      "createdAt": 1798492901176
+    }
+  ],
+  "statuses": [
+    {
+      "id": "st_welcome",
+      "userId": "u_abunadeem",
+      "type": "text",
+      "text": "أهلاً بكم في منصة نديم المحدّثة ✨",
+      "bgColor": "#0f766e",
+      "textColor": "#ffffff",
+      "font": "system-ui",
+      "mediaData": "",
+      "durationSec": 30,
+      "createdAt": 1798537847861
+    }
+  ],
+  "groups": [
+    {
+      "id": "g_ndem_main",
+      "name": "مجموعة نديم الرئيسية",
+      "desc": "نقاشات واقتراحات تطوير منصة نديم",
+      "members": [
+        "u_abunadeem",
+        "u_saddam",
+        "u_1798529215422"
+      ],
+      "messages": [
+        {
+          "id": "gm_1",
+          "fromId": "u_abunadeem",
+          "text": "مرحباً بالجميع في المجموعة الرئيسية 🎉",
+          "createdAt": 1798537847861
+        }
+      ]
+    }
+  ],
+  "broadcasts": [],
+  "events": [
+    {
+      "id": "ev_1",
+      "title": "انطلاق تحديث منصة نديم الجديد",
+      "date": "2026-12-30",
+      "note": "إطلاق واجهة القوائم والحالات والمجموعات"
+    }
+  ],
+  "notes": [],
+  "linkedDevices": [
+    {
+      "id": "dev_current",
+      "name": "هذا الجهاز (الجوال / المتصفح الحالي)",
+      "lastActive": "متصل الآن",
+      "active": true
+    }
+  ],
+  "settings": {
+    "theme": "light",
+    "accent": "#0f766e",
+    "language": "ar",
+    "notifications": true,
+    "accessibilityFontSize": "normal",
+    "subscriptionPlan": "free"
+  }
+};
+
+let state = loadState();
+let currentUserId = 'u_abunadeem';
+let activeChatUserId = null;
+let activeGroupId = null;
+let pendingStatusMedia = '';
+let activeStatusId = null;
+let statusTimerHandle = null;
+let statusElapsed = 0;
+let statusMaxDur = 30;
+
+function normalizeState(raw) {
+  const s = Object.assign({}, DEFAULT_DATA, raw || {});
+  s.schemaVersion = 7;
+  if (!Array.isArray(s.users)) s.users = DEFAULT_DATA.users;
+  if (!Array.isArray(s.messages)) s.messages = [];
+  if (!Array.isArray(s.posts)) s.posts = [];
+  if (!Array.isArray(s.statuses)) s.statuses = DEFAULT_DATA.statuses;
+  if (!Array.isArray(s.groups)) s.groups = DEFAULT_DATA.groups;
+  if (!Array.isArray(s.events)) s.events = DEFAULT_DATA.events;
+  if (!Array.isArray(s.notes)) s.notes = [];
+  if (!Array.isArray(s.linkedDevices)) s.linkedDevices = DEFAULT_DATA.linkedDevices;
+  if (!s.settings) s.settings = DEFAULT_DATA.settings;
+  if (!Array.isArray(s.calls)) s.calls = [];
+  if (!s.settings.mediaQuality) s.settings.mediaQuality = 'hd';
+  if (!s.settings.statusPrivacy) {
+    s.settings.statusPrivacy = { mode: 'contacts', exceptIds: [], onlyIds: [], allowShare: true };
+  }
+  return s;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return normalizeState(JSON.parse(raw));
+  } catch (e) {}
+  return normalizeState(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2400);
+}
+
+function getUser(id) {
+  return state.users.find(u => u.id === id) || null;
+}
+
+function renderAvatarHTML(user, sizeClass = 'av-md') {
+  if (user && user.avatar) {
+    return `<img src="${user.avatar}" alt="${user.name}" class="${sizeClass} av-img" loading="lazy">`;
+  }
+  const bg = (user && user.avatarColor) || '#0f766e';
+  const letter = (user && user.name ? user.name.trim()[0] : 'ن');
+  return `<span class="${sizeClass} av-fallback" style="background:${bg}">${letter}</span>`;
+}
+
+function fileToCompressedAvatar(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector(`.nav-btn[data-tab="${tabId}"]`).classList.add('active');
+}
+
+function openModal(id) {
+  if (id === 'switchModal') renderSwitchList();
+  if (id === 'devicesModal') renderDevices();
+  if (id === 'eventsModal') renderEvents();
+  if (id === 'notesModal') renderNotes();
+  if (id === 'socialModal') loadSocialFields();
+  if (id === 'notificationsModal') document.getElementById('notifToggle').checked = !!state.settings.notifications;
+  document.getElementById(id).classList.add('is-open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('is-open');
+  if (id === 'chatModal') activeChatUserId = null;
+  if (id === 'groupModal') activeGroupId = null;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop.is-open').forEach(m => m.classList.remove('is-open'));
+    stopStatusTimer();
+  }
+});
+
+function renderAll() {
+  document.body.classList.toggle('dark', state.settings.theme === 'dark');
+  document.documentElement.style.setProperty('--primary', state.settings.accent || '#0f766e');
+  document.documentElement.style.setProperty('--font-scale', state.settings.accessibilityFontSize || '15px');
+
+  const me = getUser(currentUserId);
+  document.getElementById('headerAvatar').innerHTML = renderAvatarHTML(me, 'av-sm');
+
+  // شريط الحالة
+  const strip = document.getElementById('statusStrip');
+  strip.innerHTML = `<div class="status-strip-inner">
+    <button class="status-item" onclick="openAddStatusModal()">
+      <span class="status-ring" style="border-style:dashed;">${renderAvatarHTML(me, 'av-md')}</span>
+      <span class="status-label">+ حالتي</span>
+    </button>
+  ` + state.statuses.map(st => {
+    const u = getUser(st.userId);
+    return `
+      <button class="status-item" onclick="openStatusViewer('${st.id}')">
+        <span class="status-ring">${renderAvatarHTML(u, 'av-md')}</span>
+        <span class="status-label">${u ? u.name.split(' ')[0] : 'حالة'}</span>
+      </button>
+    `;
+  }).join('') + `</div>`;
+
+  // الأصدقاء
+  const others = state.users.filter(u => u.id !== currentUserId);
+  document.getElementById('friendsCount').textContent = others.length;
+  document.getElementById('friendsList').innerHTML = others.map(u => {
+    const conv = state.messages
+      .filter(m => (m.fromId === currentUserId && m.toId === u.id) || (m.fromId === u.id && m.toId === currentUserId))
+      .sort((a, b) => b.createdAt - a.createdAt);
+    const last = conv[0];
+    const lastText = last ? (last.type === 'sticker' ? `${last.stickerEmoji} ${last.text || ''}` : last.text) : 'اضغط لبدء المحادثة';
+    return `
+      <button class="cell" onclick="openChatModal('${u.id}')">
+        ${renderAvatarHTML(u, 'av-md')}
+        <div class="cell-info"><div class="cell-name">${u.name}</div><div class="cell-sub">${lastText}</div></div>
+        <span class="badge">فتح</span>
+      </button>
+    `;
+  }).join('');
+
+  // المنشورات
+  document.getElementById('postsList').innerHTML = state.posts.map(p => {
+    const author = getUser(p.authorId);
+    return `
+      <div class="cell" style="cursor:default;flex-direction:column;align-items:stretch;">
+        <div class="row">${renderAvatarHTML(author, 'av-sm')}<div><strong>${p.authorName}</strong><div class="cell-sub">@${p.authorHandle} • ${p.category}</div></div></div>
+        <div style="font-size:0.92rem;line-height:1.5;">${p.text}</div>
+      </div>
+    `;
+  }).join('');
+
+  // القروبات
+  document.getElementById('groupsList').innerHTML = state.groups.map(g => `
+    <button class="cell" onclick="openGroupModal('${g.id}')">
+      <span class="av-md av-fallback" style="background:var(--primary)">👥</span>
+      <div class="cell-info"><div class="cell-name">${g.name}</div><div class="cell-sub">${g.desc || ''} • ${g.members.length} أعضاء</div></div>
+      <span class="badge">فتح</span>
+    </button>
+  `).join('');
+
+  // قائمة الحالات في تبويب الحالات
+  document.getElementById('statusesList').innerHTML = state.statuses.map(st => {
+    const u = getUser(st.userId);
+    return `
+      <button class="cell" onclick="openStatusViewer('${st.id}')">
+        ${renderAvatarHTML(u, 'av-md')}
+        <div class="cell-info"><div class="cell-name">${u ? u.name : 'عضو'}</div><div class="cell-sub">${st.type} • ${st.durationSec} ثانية • ${st.text || ''}</div></div>
+        <span class="badge">عرض</span>
+      </button>
+    `;
+  }).join('');
+}
+
+/* الدردشة */
+function openChatModal(userId) {
+  activeChatUserId = userId;
+  const u = getUser(userId);
+  if (!u) return;
+  document.getElementById('chatHeaderAvatar').innerHTML = renderAvatarHTML(u, 'av-sm');
+  document.getElementById('chatHeaderName').textContent = u.name;
+  document.getElementById('chatHeaderSub').textContent = '@' + u.handle;
+  renderChatMessages();
+  openModal('chatModal');
+}
+
+function renderChatMessages() {
+  if (!activeChatUserId) return;
+  const box = document.getElementById('chatMessages');
+  const conv = state.messages
+    .filter(m => (m.fromId === currentUserId && m.toId === activeChatUserId) || (m.fromId === activeChatUserId && m.toId === currentUserId))
+    .sort((a, b) => a.createdAt - b.createdAt);
+  box.innerHTML = conv.length ? conv.map(m => {
+    const cls = m.fromId === currentUserId ? 'msg msg-me' : 'msg msg-other';
+    const qLabel = m.quality === '4k' ? '4K' : (m.quality === 'hd' ? 'HD' : (m.quality === 'normal' ? 'عادية' : ''));
+    const qBadge = qLabel ? `<div class="quality-pill">دقة ${qLabel}</div>` : '';
+    if (m.type === 'sticker') return `<div class="${cls}"><span class="sticker-emoji">${m.stickerEmoji || '😊'}</span><div>${m.text || ''}</div></div>`;
+    if (m.type === 'image' && m.mediaData) return `<div class="${cls}"><img src="${m.mediaData}" class="chat-media-img" alt="صورة" />${m.text ? `<div>${m.text}</div>` : ''}${qBadge}</div>`;
+    if (m.type === 'video' && m.mediaData) return `<div class="${cls}"><video src="${m.mediaData}" controls class="chat-media-vid"></video>${m.text ? `<div>${m.text}</div>` : ''}${qBadge}</div>`;
+    return `<div class="${cls}">${m.text}</div>`;
+  }).join('') : '<div style="text-align:center;color:var(--muted);margin-top:40px;">لا توجد رسائل بعد.</div>';
+  box.parentElement.scrollTop = box.parentElement.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !activeChatUserId) return;
+  state.messages.push({ id: 'm_' + Date.now(), fromId: currentUserId, toId: activeChatUserId, text, createdAt: Date.now() });
+  input.value = '';
+  saveState();
+  renderChatMessages();
+  renderAll();
+}
+
+function sendSticker(emoji, text) {
+  if (!activeChatUserId) return;
+  state.messages.push({ id: 'm_' + Date.now(), fromId: currentUserId, toId: activeChatUserId, type: 'sticker', stickerEmoji: emoji, text, createdAt: Date.now() });
+  saveState();
+  renderChatMessages();
+  renderAll();
+}
+
+/* القروبات */
+function createGroup() {
+  const name = document.getElementById('newGroupName').value.trim();
+  if (!name) return showToast('أدخل اسم المجموعة');
+  const desc = document.getElementById('newGroupDesc').value.trim();
+  state.groups.unshift({ id: 'g_' + Date.now(), name, desc, members: state.users.map(u => u.id), messages: [] });
+  document.getElementById('newGroupName').value = '';
+  document.getElementById('newGroupDesc').value = '';
+  saveState();
+  renderAll();
+  closeModal('newGroupModal');
+  showToast('تم إنشاء القروب');
+}
+
+function openGroupModal(groupId) {
+  activeGroupId = groupId;
+  const g = state.groups.find(x => x.id === groupId);
+  if (!g) return;
+  document.getElementById('groupHeaderName').textContent = g.name;
+  document.getElementById('groupHeaderMeta').textContent = `${g.members.length} أعضاء • ${g.desc || ''}`;
+  renderGroupMessages();
+  openModal('groupModal');
+}
+
+function renderGroupMessages() {
+  const g = state.groups.find(x => x.id === activeGroupId);
+  if (!g) return;
+  const box = document.getElementById('groupMessages');
+  box.innerHTML = g.messages.length ? g.messages.map(m => {
+    const sender = getUser(m.fromId);
+    const cls = m.fromId === currentUserId ? 'msg msg-me' : 'msg msg-other';
+    return `<div class="${cls}"><div style="font-size:0.72rem;font-weight:700;opacity:0.75;">${sender ? sender.name : 'عضو'}</div>${m.text}</div>`;
+  }).join('') : '<div style="text-align:center;color:var(--muted);margin-top:40px;">لا توجد رسائل في القروب بعد.</div>';
+  box.parentElement.scrollTop = box.parentElement.scrollHeight;
+}
+
+function sendGroupMessage() {
+  const g = state.groups.find(x => x.id === activeGroupId);
+  const input = document.getElementById('groupInput');
+  const text = input.value.trim();
+  if (!g || !text) return;
+  g.messages.push({ id: 'gm_' + Date.now(), fromId: currentUserId, text, createdAt: Date.now() });
+  input.value = '';
+  saveState();
+  renderGroupMessages();
+}
+
+/* الحالات */
+function openAddStatusModal() {
+  pendingStatusMedia = '';
+  document.getElementById('statusText').value = '';
+  refreshStatusPreview();
+  openModal('addStatusModal');
+}
+
+function updateStatusForm() {
+  const type = document.getElementById('statusType').value;
+  document.getElementById('statusMediaField').style.display = type === 'text' ? 'none' : 'block';
+  refreshStatusPreview();
+}
+
+function handleStatusMedia(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingStatusMedia = reader.result;
+    refreshStatusPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+function refreshStatusPreview() {
+  const p = document.getElementById('statusLivePreview');
+  const type = document.getElementById('statusType').value;
+  p.style.background = document.getElementById('statusBgColor').value;
+  p.style.color = document.getElementById('statusTextColor').value;
+  p.style.fontFamily = document.getElementById('statusFont').value;
+  const txt = document.getElementById('statusText').value || 'معاينة الحالة';
+  if (type === 'image' && pendingStatusMedia) p.innerHTML = `<img src="${pendingStatusMedia}" style="max-width:100%;max-height:140px;border-radius:10px;" />`;
+  else if (type === 'video' && pendingStatusMedia) p.innerHTML = `<video src="${pendingStatusMedia}" controls style="max-width:100%;max-height:140px;border-radius:10px;"></video>`;
+  else p.textContent = txt;
+}
+
+function publishStatus() {
+  const dur = Math.min(120, Math.max(30, parseInt(document.getElementById('statusDuration').value || '30', 10)));
+  state.statuses.unshift({
+    id: 'st_' + Date.now(),
+    userId: currentUserId,
+    type: document.getElementById('statusType').value,
+    text: document.getElementById('statusText').value.trim(),
+    bgColor: document.getElementById('statusBgColor').value,
+    textColor: document.getElementById('statusTextColor').value,
+    font: document.getElementById('statusFont').value,
+    mediaData: pendingStatusMedia,
+    durationSec: dur,
+    createdAt: Date.now()
+  });
+  saveState();
+  renderAll();
+  closeModal('addStatusModal');
+  showToast('تم نشر الحالة بنجاح');
+}
+
+function openStatusViewer(id) {
+  const st = state.statuses.find(s => s.id === id);
+  if (!st) return;
+  activeStatusId = id;
+  const u = getUser(st.userId);
+  document.getElementById('viewStatusAuthor').textContent = u ? u.name : 'حالة';
+  const box = document.getElementById('viewStatusContent');
+  box.style.background = st.bgColor || '#0f766e';
+  box.style.color = st.textColor || '#fff';
+  box.style.fontFamily = st.font || 'system-ui';
+  if (st.type === 'image' && st.mediaData) box.innerHTML = `<img src="${st.mediaData}" style="max-width:100%;max-height:260px;border-radius:10px;" />`;
+  else if (st.type === 'video' && st.mediaData) box.innerHTML = `<video src="${st.mediaData}" controls autoplay style="max-width:100%;max-height:260px;border-radius:10px;"></video>`;
+  else box.textContent = st.text || '';
+
+  statusElapsed = 0;
+  statusMaxDur = st.durationSec || 30;
+  stopStatusTimer();
+  updateStatusProgress();
+  statusTimerHandle = setInterval(() => {
+    statusElapsed++;
+    updateStatusProgress();
+    if (statusElapsed >= statusMaxDur) closeStatusViewer();
+  }, 1000);
+  openModal('viewStatusModal');
+}
+
+function updateStatusProgress() {
+  const pct = Math.min(100, (statusElapsed / statusMaxDur) * 100);
+  document.getElementById('statusProgressBar').style.width = pct + '%';
+  document.getElementById('statusTimerText').textContent = `المتبقي: ${Math.max(0, statusMaxDur - statusElapsed)} ثانية (الإجمالي: ${statusMaxDur}ث)`;
+}
+
+function extendActiveStatus(extraSec) {
+  statusMaxDur = Math.min(120, statusMaxDur + extraSec);
+  const st = state.statuses.find(s => s.id === activeStatusId);
+  if (st) st.durationSec = statusMaxDur;
+  saveState();
+  updateStatusProgress();
+  showToast('تم تمديد مدة الحالة إلى ' + statusMaxDur + ' ثانية');
+}
+
+function deleteActiveStatus() {
+  state.statuses = state.statuses.filter(s => s.id !== activeStatusId);
+  saveState();
+  closeStatusViewer();
+  renderAll();
+  showToast('تم حذف الحالة');
+}
+
+function stopStatusTimer() {
+  if (statusTimerHandle) { clearInterval(statusTimerHandle); statusTimerHandle = null; }
+}
+
+function closeStatusViewer() {
+  stopStatusTimer();
+  closeModal('viewStatusModal');
+}
+
+/* البروفايل */
+function openProfileModal() {
+  const me = getUser(currentUserId);
+  if (!me) return;
+  document.getElementById('profileAvatarPreview').innerHTML = renderAvatarHTML(me, 'av-lg');
+  document.getElementById('profileName').value = me.name || '';
+  document.getElementById('profileHandle').value = me.handle || '';
+  document.getElementById('profileBio').value = me.bio || '';
+  openModal('profileModal');
+}
+
+async function handleAvatarChange(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  try {
+    const dataUrl = await fileToCompressedAvatar(file);
+    getUser(currentUserId).avatar = dataUrl;
+    saveState();
+    document.getElementById('profileAvatarPreview').innerHTML = renderAvatarHTML(getUser(currentUserId), 'av-lg');
+    renderAll();
+    showToast('تم حفظ صورة البروفايل');
+  } catch (e) {
+    showToast('تعذر قراءة الصورة');
+  }
+  event.target.value = '';
+}
+
+function removeAvatar() {
+  getUser(currentUserId).avatar = '';
+  saveState();
+  document.getElementById('profileAvatarPreview').innerHTML = renderAvatarHTML(getUser(currentUserId), 'av-lg');
+  renderAll();
+  showToast('تمت إزالة الصورة');
+}
+
+function saveProfile() {
+  const me = getUser(currentUserId);
+  me.name = document.getElementById('profileName').value.trim() || me.name;
+  me.handle = document.getElementById('profileHandle').value.trim() || me.handle;
+  me.bio = document.getElementById('profileBio').value.trim();
+  saveState();
+  renderAll();
+  closeModal('profileModal');
+  showToast('تم حفظ بيانات الحساب');
+}
+
+/* بقية القوائم */
+function renderSwitchList() {
+  document.getElementById('switchList').innerHTML = state.users.map(u => `
+    <button class="cell" onclick="currentUserId='${u.id}';saveState();renderAll();closeModal('switchModal');showToast('تم التبديل إلى ${u.name}');">
+      ${renderAvatarHTML(u, 'av-md')}
+      <div class="cell-info"><div class="cell-name">${u.name}</div><div class="cell-sub">@${u.handle}</div></div>
+      ${u.id === currentUserId ? '<span class="badge">النشط</span>' : ''}
+    </button>
+  `).join('');
+}
+
+function renderDevices() {
+  document.getElementById('devicesList').innerHTML = state.linkedDevices.map(d => `
+    <div class="cell" style="cursor:default;"><div class="cell-info"><div class="cell-name">${d.name}</div><div class="cell-sub">${d.lastActive}</div></div><span class="badge">${d.active ? 'نشط' : 'مغلق'}</span></div>
+  `).join('');
+}
+
+function addLinkedDevice() {
+  state.linkedDevices.push({ id: 'dev_' + Date.now(), name: 'جهاز مرتبط #' + (state.linkedDevices.length + 1), lastActive: 'تم الربط الآن', active: true });
+  saveState();
+  renderDevices();
+}
+
+function applyTheme(t) { state.settings.theme = t; saveState(); renderAll(); }
+function applyAccent(c) { state.settings.accent = c; saveState(); renderAll(); }
+function setFontSize(s) { state.settings.accessibilityFontSize = s; saveState(); renderAll(); showToast('تم تغيير حجم الخط'); }
+function setLanguage(l) { state.settings.language = l; saveState(); showToast(l === 'ar' ? 'اللغة: العربية' : 'Language: English'); }
+function toggleNotifications(val) { state.settings.notifications = val; saveState(); }
+
+function sendBroadcast() {
+  const text = document.getElementById('broadcastText').value.trim();
+  if (!text) return;
+  state.users.filter(u => u.id !== currentUserId).forEach(u => {
+    state.messages.push({ id: 'm_' + Date.now() + Math.random(), fromId: currentUserId, toId: u.id, text: '📢 ' + text, createdAt: Date.now() });
+  });
+  document.getElementById('broadcastText').value = '';
+  saveState();
+  renderAll();
+  closeModal('broadcastModal');
+  showToast('تم إرسال الرسالة الجماعية للجميع');
+}
+
+function renderEvents() {
+  document.getElementById('eventsList').innerHTML = state.events.map(ev => `<div class="cell" style="cursor:default;"><div class="cell-info"><div class="cell-name">${ev.title}</div><div class="cell-sub">${ev.date}</div></div></div>`).join('');
+}
+
+function addEvent() {
+  const title = document.getElementById('eventTitle').value.trim();
+  const date = document.getElementById('eventDate').value;
+  if (!title) return;
+  state.events.unshift({ id: 'ev_' + Date.now(), title, date: date || 'غير محدد' });
+  document.getElementById('eventTitle').value = '';
+  saveState();
+  renderEvents();
+}
+
+function loadSocialFields() {
+  const me = getUser(currentUserId);
+  const s = (me && me.socialLinks) || {};
+  document.getElementById('socWhatsapp').value = s.whatsapp || '';
+  document.getElementById('socFacebook').value = s.facebook || '';
+  document.getElementById('socInstagram').value = s.instagram || '';
+  document.getElementById('socTelegram').value = s.telegram || '';
+  document.getElementById('socYoutube').value = s.youtube || '';
+}
+
+function saveSocialLinks() {
+  const me = getUser(currentUserId);
+  me.socialLinks = {
+    whatsapp: document.getElementById('socWhatsapp').value.trim(),
+    facebook: document.getElementById('socFacebook').value.trim(),
+    instagram: document.getElementById('socInstagram').value.trim(),
+    telegram: document.getElementById('socTelegram').value.trim(),
+    youtube: document.getElementById('socYoutube').value.trim()
+  };
+  saveState();
+  closeModal('socialModal');
+  showToast('تم حفظ روابط التواصل الاجتماعي');
+}
+
+function renderNotes() {
+  document.getElementById('notesList').innerHTML = state.notes.map(n => `<div class="cell" style="cursor:default;"><div class="cell-info"><div class="cell-name">${n.text}</div><div class="cell-sub">${n.time}</div></div></div>`).join('');
+}
+
+function addNote() {
+  const text = document.getElementById('noteInput').value.trim();
+  if (!text) return;
+  state.notes.unshift({ id: 'n_' + Date.now(), text, time: new Date().toLocaleDateString('ar-YE') });
+  document.getElementById('noteInput').value = '';
+  saveState();
+  renderNotes();
+}
+
+function copyInvite() {
+  const el = document.getElementById('inviteText');
+  el.select();
+  document.execCommand('copy');
+  showToast('تم نسخ نص الدعوة');
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ndem-backup-v7-full.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('تم تصدير النسخة الاحتياطية');
+}
+
+function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && Array.isArray(parsed.users)) {
+        state = normalizeState(parsed);
+        saveState();
+        renderAll();
+        showToast('تم استيراد النسخة الاحتياطية بأمان');
       }
-      document.getElementById('chat-active-name').textContent = friend.name;
-      document.getElementById('chat-active-avatar').textContent = getInitials(friend.name);
-      const msgs = dbLocal.messages.filter(m =>
-        (m.fromId === currentUser.id && m.toId === friend.id) ||
-        (m.fromId === friend.id && m.toId === currentUser.id)
-      );
-      if (!msgs.length) {
-        box.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">ابدأ المحادثة مع ${sanitize(friend.name)} الآن 👋</div>`;
-        return;
+    } catch (e) {
+      showToast('ملف غير صالح');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+
+/* ===== حالة: الخصوصية والمشاركة ===== */
+function getStatusPrivacyLabel(p) {
+  if (!p) return 'جهات اتصالي';
+  if (p.mode === 'except') return `باستثناء (${(p.exceptIds || []).length})`;
+  if (p.mode === 'only') return `مشاركة فقط مع (${(p.onlyIds || []).length})`;
+  return 'جهات اتصالي';
+}
+
+function populatePrivacyContactList(containerId, selectedIds) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  const others = state.users.filter(u => u.id !== currentUserId);
+  wrap.innerHTML = others.map(u => `
+    <label class="contact-check-item">
+      <input type="checkbox" value="${u.id}" ${selectedIds.includes(u.id) ? 'checked' : ''} />
+      <span>${u.name}</span>
+    </label>
+  `).join('');
+}
+
+function toggleStatusPrivacyContacts(selectId, wrapId) {
+  const mode = document.getElementById(selectId).value;
+  document.getElementById(wrapId).style.display = mode === 'contacts' ? 'none' : 'block';
+}
+
+function getCheckedIds(containerId) {
+  return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)).map(el => el.value);
+}
+
+function openStatusPrivacyModal() {
+  const p = state.settings.statusPrivacy || { mode: 'contacts', exceptIds: [], onlyIds: [], allowShare: true };
+  document.getElementById('globalStatusPrivacyMode').value = p.mode || 'contacts';
+  document.getElementById('globalStatusAllowShare').checked = p.allowShare !== false;
+  const selected = p.mode === 'except' ? (p.exceptIds || []) : (p.onlyIds || []);
+  populatePrivacyContactList('globalStatusContactsList', selected);
+  toggleStatusPrivacyContacts('globalStatusPrivacyMode', 'globalStatusContactsWrap');
+  openModal('statusPrivacyModal');
+}
+
+function saveGlobalStatusPrivacy() {
+  const mode = document.getElementById('globalStatusPrivacyMode').value;
+  const ids = getCheckedIds('globalStatusContactsList');
+  state.settings.statusPrivacy = {
+    mode,
+    exceptIds: mode === 'except' ? ids : [],
+    onlyIds: mode === 'only' ? ids : [],
+    allowShare: document.getElementById('globalStatusAllowShare').checked
+  };
+  saveState();
+  renderAll();
+  closeModal('statusPrivacyModal');
+  showToast('تم حفظ خصوصية الحالة');
+}
+
+function shareActiveStatus() {
+  const st = state.statuses.find(s => s.id === activeStatusId);
+  if (!st) return;
+  const allow = st.privacy ? st.privacy.allowShare !== false : (state.settings.statusPrivacy?.allowShare !== false);
+  if (!allow) return showToast('مشاركة هذه الحالة مغلقة من إعدادات الخصوصية');
+  const txt = st.text || 'حالة على منصة نديم (NDEM)';
+  if (navigator.share) {
+    navigator.share({ title: 'نديم (NDEM)', text: txt }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الحالة للمشاركة'));
+  } else {
+    showToast('الحالة جاهزة للمشاركة');
+  }
+}
+
+/* Hook status privacy into openAddStatusModal, publishStatus, openStatusViewer, renderAll */
+const _origOpenAddStatusModal = openAddStatusModal;
+openAddStatusModal = function() {
+  _origOpenAddStatusModal();
+  const p = state.settings.statusPrivacy || { mode: 'contacts', exceptIds: [], onlyIds: [], allowShare: true };
+  document.getElementById('statusPrivacyMode').value = p.mode || 'contacts';
+  document.getElementById('statusAllowShare').checked = p.allowShare !== false;
+  const selected = p.mode === 'except' ? (p.exceptIds || []) : (p.onlyIds || []);
+  populatePrivacyContactList('statusPrivacyContactsList', selected);
+  toggleStatusPrivacyContacts('statusPrivacyMode', 'statusPrivacyContactsWrap');
+};
+
+publishStatus = function() {
+  const dur = Math.min(120, Math.max(30, parseInt(document.getElementById('statusDuration').value || '30', 10)));
+  const pMode = document.getElementById('statusPrivacyMode').value;
+  const pIds = getCheckedIds('statusPrivacyContactsList');
+  state.statuses.unshift({
+    id: 'st_' + Date.now(),
+    userId: currentUserId,
+    type: document.getElementById('statusType').value,
+    text: document.getElementById('statusText').value.trim(),
+    bgColor: document.getElementById('statusBgColor').value,
+    textColor: document.getElementById('statusTextColor').value,
+    font: document.getElementById('statusFont').value,
+    mediaData: pendingStatusMedia,
+    durationSec: dur,
+    privacy: {
+      mode: pMode,
+      exceptIds: pMode === 'except' ? pIds : [],
+      onlyIds: pMode === 'only' ? pIds : [],
+      allowShare: document.getElementById('statusAllowShare').checked
+    },
+    createdAt: Date.now()
+  });
+  saveState();
+  renderAll();
+  closeModal('addStatusModal');
+  showToast('تم نشر الحالة مع إعدادات الخصوصية');
+};
+
+const _origOpenStatusViewer = openStatusViewer;
+openStatusViewer = function(id) {
+  _origOpenStatusViewer(id);
+  const st = state.statuses.find(s => s.id === id);
+  const btn = document.getElementById('shareStatusBtn');
+  if (btn && st) {
+    const allow = st.privacy ? st.privacy.allowShare !== false : (state.settings.statusPrivacy?.allowShare !== false);
+    btn.style.display = allow ? 'inline-flex' : 'none';
+  }
+};
+
+/* ===== المكالمات (صوت وفيديو) ===== */
+let currentCallMode = 'voice';
+let activeCallStream = null;
+let callTimerHandle = null;
+let callSeconds = 0;
+let callMuted = false;
+
+function switchCallMode(mode) {
+  currentCallMode = mode === 'video' ? 'video' : 'voice';
+  document.getElementById('callTabVoice').classList.toggle('active', currentCallMode === 'voice');
+  document.getElementById('callTabVideo').classList.toggle('active', currentCallMode === 'video');
+  renderCalls();
+}
+
+function renderCalls() {
+  const others = state.users.filter(u => u.id !== currentUserId);
+  const sel = document.getElementById('callFriendSelect');
+  if (sel) {
+    sel.innerHTML = others.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+  }
+  const filtered = (state.calls || []).filter(c => c.mode === currentCallMode);
+  const cnt = document.getElementById('callsCount');
+  if (cnt) cnt.textContent = filtered.length;
+  const listEl = document.getElementById('callsList');
+  if (!listEl) return;
+  listEl.innerHTML = filtered.length ? filtered.map(c => {
+    const peer = getUser(c.peerId);
+    const ico = c.mode === 'video' ? '📹' : '🎙️';
+    return `
+      <div class="cell" style="cursor:default;">
+        ${renderAvatarHTML(peer, 'av-md')}
+        <div class="cell-info">
+          <div class="cell-name">${peer ? peer.name : 'مستخدم'}</div>
+          <div class="cell-sub">${ico} ${c.mode === 'video' ? 'مكالمة فيديو' : 'مكالمة صوتية'} • ${c.duration || '00:00'} • ${c.time || ''}</div>
+        </div>
+        <button class="btn btn-light" onclick="startCall('${c.peerId}','${c.mode}')">${ico}</button>
+      </div>
+    `;
+  }).join('') : `<div class="cell-sub" style="text-align:center;padding:14px;">لا توجد مكالمات ${currentCallMode === 'video' ? 'فيديو' : 'صوتية'} بعد.</div>`;
+}
+
+async function startCall(forcedPeerId, forcedMode) {
+  const peerId = forcedPeerId || document.getElementById('callFriendSelect').value;
+  const mode = forcedMode || currentCallMode;
+  const peer = getUser(peerId);
+  if (!peer) return showToast('اختر صديقاً أولاً');
+  currentCallMode = mode;
+
+  document.getElementById('activeCallTitle').textContent = mode === 'video' ? '📹 مكالمة فيديو' : '🎙️ مكالمة صوتية';
+  document.getElementById('callPeerName').textContent = peer.name;
+  document.getElementById('callAvatarPreview').innerHTML = renderAvatarHTML(peer, 'av-lg');
+  document.getElementById('callTimerLabel').textContent = '00:00';
+  callSeconds = 0;
+  callMuted = false;
+  document.getElementById('callMuteBtn').textContent = '🔇 كتم';
+
+  const vid = document.getElementById('callVideoPreview');
+  vid.style.display = 'none';
+  openModal('activeCallModal');
+
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    try {
+      activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: mode === 'video' });
+      if (mode === 'video') {
+        vid.srcObject = activeCallStream;
+        vid.style.display = 'block';
       }
-      box.innerHTML = msgs.map(m => {
-        const isMe = m.fromId === currentUser.id;
-        return `
-          <div class="flex ${isMe ? 'justify-start' : 'justify-end'}">
-            <div class="max-w-[78%] px-3.5 py-2 text-xs shadow-sm ${isMe ? 'chat-bubble-me' : 'chat-bubble-other'}">
-              ${m.type === 'sticker'
-                ? `<div class="text-center px-2 py-1"><div class="wa-sticker-msg">${sanitize(m.stickerEmoji || '😊')}</div><div class="text-[11px] font-bold mt-1">${sanitize(m.text)}</div></div>`
-                : `<div class="leading-relaxed">${sanitize(m.text)}</div>`
-              }
-              <div class="text-[9px] opacity-75 mt-1 text-left">${new Date(m.createdAt).toLocaleTimeString('ar-YE', {hour:'2-digit', minute:'2-digit'})}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-      box.scrollTop = box.scrollHeight;
+    } catch (e) {
+      document.getElementById('callTimerLabel').textContent = 'تم بدء المكالمة (الكاميرا/الميكروفون غير متاح)';
     }
-    function sendMessage(e) {
-      e.preventDefault();
-      if (!activeChatFriendId) return showToast('اختر صديقاً أولاً');
-      const inp = document.getElementById('chat-input');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      const msg = { id: 'm_' + Date.now(), fromId: currentUser.id, toId: activeChatFriendId, text: txt, createdAt: Date.now() };
-      dbLocal.messages.push(msg);
-      saveLocalDB();
-      if (fs) fs.collection('ndem_messages').doc(msg.id).set(msg).catch(()=>{});
-      inp.value = '';
-      renderChatMessages();
-    }
-    function appendEmoji() {
-      toggleWaPicker();
-    }
+  }
 
-    // ========= WHATSAPP-STYLE EMOJIS & STICKERS =========
-    const NDEM_EMOJIS = [
-      '😀','😁','😂','🤣','😊','😍','🥰','😘','😎','🤩','😇','🤔',
-      '🤗','😴','🥳','😢','😭','😡','🤯','🙏','👏','👍','👎','🤝',
-      '❤️','💚','💙','💛','🔥','✨','🎉','🎁','🌟','💯','✅','🚀',
-      '☕','🍯','🌹','💐','🌙','☀️','📱','💬'
-    ];
-    const NDEM_STICKERS = [
-      { emoji: '🌹', label: 'أهلاً وسهلاً' },
-      { emoji: '❤️', label: 'يعطيك العافية' },
-      { emoji: '🤝', label: 'تم الاتفاق' },
-      { emoji: '👍', label: 'ممتاز جداً' },
-      { emoji: '😂', label: 'ضحكتني والله' },
-      { emoji: '🤲', label: 'الله يوفقك' },
-      { emoji: '🎉', label: 'ألف مبروك' },
-      { emoji: '☕', label: 'صباح الخير' },
-      { emoji: '🌙', label: 'مساء الخير' },
-      { emoji: '🙏', label: 'شكراً جزيلاً' },
-      { emoji: '🔥', label: 'إبداع ما شاء الله' },
-      { emoji: '⏳', label: 'لحظة لو سمحت' }
-    ];
+  clearInterval(callTimerHandle);
+  callTimerHandle = setInterval(() => {
+    callSeconds++;
+    const mm = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+    const ss = String(callSeconds % 60).padStart(2, '0');
+    document.getElementById('callTimerLabel').textContent = `${mm}:${ss}`;
+  }, 1000);
 
-    function initWaPicker() {
-      const eGrid = document.getElementById('wa-emoji-grid');
-      const sGrid = document.getElementById('wa-sticker-grid');
-      if (eGrid && !eGrid.innerHTML.trim()) {
-        eGrid.innerHTML = NDEM_EMOJIS.map(em =>
-          `<button type="button" class="wa-emoji-btn" onclick="insertEmoji('${em}')">${em}</button>`
-        ).join('');
-      }
-      if (sGrid && !sGrid.innerHTML.trim()) {
-        sGrid.innerHTML = NDEM_STICKERS.map((st, i) =>
-          `<button type="button" class="wa-sticker-btn" onclick="sendSticker(${i})">
-            <span style="font-size:28px;">${st.emoji}</span>
-            <span class="wa-sticker-label">${st.label}</span>
-          </button>`
-        ).join('');
-      }
-    }
+  state.calls.unshift({
+    id: 'call_' + Date.now(),
+    peerId,
+    mode,
+    duration: '00:00',
+    time: new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' })
+  });
+  saveState();
+  renderCalls();
+}
 
-    function toggleWaPicker(forceState) {
-      initWaPicker();
-      const panel = document.getElementById('wa-picker-panel');
-      if (!panel) return;
-      const shouldShow = (typeof forceState === 'boolean') ? forceState : panel.classList.contains('hidden');
-      panel.classList.toggle('hidden', !shouldShow);
-    }
+function toggleCallMute() {
+  callMuted = !callMuted;
+  if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => { t.enabled = !callMuted; });
+  document.getElementById('callMuteBtn').textContent = callMuted ? '🔊 إلغاء الكتم' : '🔇 كتم';
+}
 
-    function switchWaTab(tab) {
-      const isEmoji = tab === 'emoji';
-      document.getElementById('wa-emoji-grid').classList.toggle('hidden', !isEmoji);
-      document.getElementById('wa-sticker-grid').classList.toggle('hidden', isEmoji);
-      document.getElementById('wa-tab-emoji').classList.toggle('active', isEmoji);
-      document.getElementById('wa-tab-sticker').classList.toggle('active', !isEmoji);
-    }
+function endActiveCall() {
+  clearInterval(callTimerHandle);
+  callTimerHandle = null;
+  if (activeCallStream) {
+    activeCallStream.getTracks().forEach(t => t.stop());
+    activeCallStream = null;
+  }
+  const vid = document.getElementById('callVideoPreview');
+  vid.srcObject = null;
+  vid.style.display = 'none';
+  if (state.calls && state.calls[0]) {
+    const mm = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+    const ss = String(callSeconds % 60).padStart(2, '0');
+    state.calls[0].duration = `${mm}:${ss}`;
+    saveState();
+    renderCalls();
+  }
+  closeModal('activeCallModal');
+  showToast('تم إنهاء المكالمة');
+}
 
-    function insertEmoji(em) {
-      const inp = document.getElementById('chat-input');
-      inp.value += em;
-      inp.focus();
-    }
+/* ===== إرسال الصور والفيديوهات بدقات متعددة (عادية / HD / 4K) ===== */
+function saveMediaQualityPref(val) {
+  state.settings.mediaQuality = val || 'hd';
+  saveState();
+  showToast('دقة الإرسال: ' + (val === '4k' ? '4K' : (val === 'hd' ? 'HD' : 'عادية')));
+}
 
-    function sendSticker(index) {
-      if (!activeChatFriendId) return showToast('اختر صديقاً أولاً');
-      const st = NDEM_STICKERS[index];
-      if (!st) return;
-      const msg = {
+function compressImageByQuality(file, quality) {
+  return new Promise((resolve, reject) => {
+    const maxDim = quality === '4k' ? 3840 : (quality === 'hd' ? 1280 : 720);
+    const jpegQ = quality === '4k' ? 0.92 : (quality === 'hd' ? 0.82 : 0.65);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', jpegQ));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleChatMedia(event, mediaType) {
+  const file = event.target.files && event.target.files[0];
+  if (!file || !activeChatUserId) return;
+  const quality = document.getElementById('chatMediaQuality').value || 'hd';
+  if (mediaType === 'image') {
+    try {
+      const dataUrl = await compressImageByQuality(file, quality);
+      state.messages.push({
         id: 'm_' + Date.now(),
-        fromId: currentUser.id,
-        toId: activeChatFriendId,
-        type: 'sticker',
-        stickerEmoji: st.emoji,
-        text: st.label,
+        fromId: currentUserId,
+        toId: activeChatUserId,
+        type: 'image',
+        mediaData: dataUrl,
+        quality,
+        text: '',
         createdAt: Date.now()
-      };
-      dbLocal.messages.push(msg);
-      saveLocalDB();
-      if (fs) fs.collection(NDEM_CONFIG.collections.messages).doc(msg.id).set(msg).catch(()=>{});
-      toggleWaPicker(false);
+      });
+      saveState();
       renderChatMessages();
+      renderAll();
+      showToast(`تم إرسال الصورة بدقة ${quality === '4k' ? '4K' : (quality === 'hd' ? 'HD' : 'عادية')}`);
+    } catch (e) {
+      showToast('تعذر معالجة الصورة');
     }
+  } else {
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.messages.push({
+        id: 'm_' + Date.now(),
+        fromId: currentUserId,
+        toId: activeChatUserId,
+        type: 'video',
+        mediaData: reader.result,
+        quality,
+        text: file.name || '',
+        createdAt: Date.now()
+      });
+      saveState();
+      renderChatMessages();
+      renderAll();
+      showToast(`تم إرسال الفيديو بدقة ${quality === '4k' ? '4K' : (quality === 'hd' ? 'HD' : 'عادية')}`);
+    };
+    reader.readAsDataURL(file);
+  }
+  event.target.value = '';
+}
+
+const _origRenderAll = renderAll;
+renderAll = function() {
+  _origRenderAll();
+  const qSel = document.getElementById('chatMediaQuality');
+  if (qSel && state.settings.mediaQuality) qSel.value = state.settings.mediaQuality;
+  const sum = document.getElementById('statusPrivacySummary');
+  if (sum) {
+    const p = state.settings.statusPrivacy || { mode: 'contacts', allowShare: true };
+    sum.textContent = `الخصوصية الحالية: ${getStatusPrivacyLabel(p)} • مشاركة الحالة: ${p.allowShare !== false ? 'مسموح' : 'مغلقة'}`;
+  }
+  renderCalls();
+};
+
+renderAll();
 
 
-    // ========= PROFILE & BACKUP =========
-    function renderProfileView() {
-      if (!currentUser) return;
-      document.getElementById('prof-avatar').textContent = getInitials(currentUser.name);
-      document.getElementById('prof-name').textContent = currentUser.name;
-      document.getElementById('prof-handle').textContent = '@' + currentUser.handle;
-      document.getElementById('prof-contact').textContent = `${currentUser.phone || ''} ${currentUser.email ? '· ' + currentUser.email : ''}`;
-      document.getElementById('prof-posts-count').textContent = dbLocal.posts.filter(p => p.authorId === currentUser.id).length;
-      document.getElementById('prof-friends-count').textContent = getFriendsList().length;
-    }
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(dbLocal, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `ndem-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      showToast('تم تصدير النسخة الاحتياطية بنجاح');
-    }
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed.users && parsed.posts) {
-            dbLocal = parsed;
-            saveLocalDB();
-            renderAll();
-            showToast('تم استيراد النسخة الاحتياطية بنجاح');
-          } else showToast('ملف النسخة الاحتياطية غير صالح');
-        } catch (err) { showToast('تعذرت قراءة الملف'); }
-      };
-      reader.readAsText(file);
-    }
+/* ===== CLEAN v8 ENGINE: Swipe Left/Right + Long-Press + Voice + Front/Back Camera + Calls->Chat ===== */
+(function() {
+  // Single delegated gesture controller (prevents listener stacking/memory leaks)
+  function bindDelegatedGestures(containerId, scope) {
+    const container = document.getElementById(containerId);
+    if (!container || container.dataset.gesturesBound === '1') return;
+    container.dataset.gesturesBound = '1';
 
-    // ========= INIT =========
-    (function init() {
-      if (localStorage.getItem(NDEM_CONFIG.themeKey) === 'dark') document.documentElement.classList.add('dark');
-      const savedId = localStorage.getItem(NDEM_CONFIG.sessionKey);
-      if (savedId) {
-        const u = dbLocal.users.find(x => x.id === savedId);
-        if (u) loginAs(u);
-        else localStorage.removeItem(NDEM_CONFIG.sessionKey);
+    let activeEl = null, activeRow = null, activeMsgId = null, isMe = false;
+    let startX = 0, startY = 0, deltaX = 0, pressTimer = null, longPressed = false;
+
+    const getMsgById = (id) => {
+      if (scope === 'chat') return state.messages.find(m => m.id === id) || null;
+      const g = state.groups.find(x => x.id === activeGroupId);
+      return g ? (g.messages || []).find(m => m.id === id) || null : null;
+    };
+
+    const clearPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+
+    const handleStart = (target, cx, cy) => {
+      if (target.closest('audio, video, button, input, select')) return;
+      const el = target.closest('.msg[data-msg-id]');
+      if (!el) return;
+      const msgId = el.getAttribute('data-msg-id');
+      const msg = getMsgById(msgId);
+      if (!msg) return;
+
+      activeEl = el;
+      activeRow = el.closest('.msg-row');
+      activeMsgId = msgId;
+      isMe = msg.fromId === currentUserId;
+      startX = cx; startY = cy; deltaX = 0; longPressed = false;
+      el.classList.add('swiping');
+
+      clearPress();
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        if (typeof openMsgActionsSheet === 'function') openMsgActionsSheet(scope, activeMsgId, activeEl);
+        else if (typeof openReactionPopover === 'function') openReactionPopover(scope, activeMsgId, activeEl);
+      }, 420);
+    };
+
+    const handleMove = (cx, cy) => {
+      if (!activeEl) return;
+      deltaX = cx - startX;
+      const deltaY = cy - startY;
+      if (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10) clearPress();
+      // My messages (right side in RTL): swipe LEFT (deltaX < 0)
+      // Friend messages (left side in RTL): swipe RIGHT (deltaX > 0)
+      const clamped = isMe ? Math.max(-80, Math.min(12, deltaX)) : Math.max(-12, Math.min(80, deltaX));
+      activeEl.style.transform = `translateX(${clamped}px)`;
+      const ready = isMe ? (deltaX <= -36) : (deltaX >= 36);
+      if (activeRow) activeRow.classList.toggle('swipe-ready', ready);
+    };
+
+    const handleEnd = () => {
+      if (!activeEl) return;
+      clearPress();
+      const el = activeEl, row = activeRow, msgId = activeMsgId, dx = deltaX, meFlag = isMe;
+      activeEl = null; activeRow = null; activeMsgId = null; deltaX = 0;
+      el.classList.remove('swiping');
+      el.style.transform = '';
+      if (row) row.classList.remove('swipe-ready');
+
+      const triggered = meFlag ? (dx <= -40) : (dx >= 40);
+      if (!longPressed && triggered) {
+        const msg = getMsgById(msgId);
+        if (msg && typeof setReplyState === 'function') setReplyState(scope, msg);
       }
-    })();
-  </script>
+    };
+
+    container.addEventListener('touchstart', e => {
+      if (e.touches && e.touches.length) handleStart(e.target, e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    container.addEventListener('touchmove', e => {
+      if (e.touches && e.touches.length) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    container.addEventListener('touchend', handleEnd);
+    container.addEventListener('touchcancel', handleEnd);
+
+    container.addEventListener('mousedown', e => {
+      if (e.button === 0) handleStart(e.target, e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', e => { if (activeEl) handleMove(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', handleEnd);
+
+    container.addEventListener('contextmenu', e => {
+      const el = e.target.closest('.msg[data-msg-id]');
+      if (!el) return;
+      e.preventDefault();
+      const msgId = el.getAttribute('data-msg-id');
+      if (typeof openMsgActionsSheet === 'function') openMsgActionsSheet(scope, msgId, el);
+    });
+  }
+
+  // Override attachMessageGestures to simply ensure delegated listeners are attached once
+  window.attachMessageGestures = function(container, scope) {
+    if (!container) return;
+    bindDelegatedGestures(container.id, scope);
+  };
+
+  // Clean Voice Recording with live timer
+  let voiceRec = { scope: null, recorder: null, chunks: [], stream: null, timer: null, secs: 0 };
+  window.toggleVoiceRecord = async function(scope) {
+    const btn = document.getElementById(scope === 'chat' ? 'chatVoiceBtn' : 'groupVoiceBtn');
+    const pill = document.getElementById(scope === 'chat' ? 'chatRecTimer' : 'groupRecTimer');
+
+    if (voiceRec.recorder && voiceRec.recorder.state === 'recording') {
+      try { voiceRec.recorder.stop(); } catch (e) {}
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      return showToast('التسجيل الصوتي يتطلب متصفحاً حديثاً ورابط HTTPS أو تطبيق APK.');
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      voiceRec = { scope, recorder, chunks: [], stream, timer: null, secs: 0 };
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) voiceRec.chunks.push(e.data); };
+      recorder.onstop = () => {
+        clearInterval(voiceRec.timer);
+        if (pill) pill.classList.remove('is-active');
+        if (btn) btn.classList.remove('is-rec');
+        stream.getTracks().forEach(t => t.stop());
+        if (!voiceRec.chunks.length) return;
+        const blob = new Blob(voiceRec.chunks, { type: recorder.mimeType || 'audio/webm' });
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const rep = typeof replyState !== 'undefined' ? replyState[voiceRec.scope] : null;
+          if (voiceRec.scope === 'chat' && activeChatUserId) {
+            state.messages.push({ id: 'm_' + Date.now(), fromId: currentUserId, toId: activeChatUserId, type: 'audio', mediaData: dataUrl, replyTo: rep || undefined, createdAt: Date.now() });
+            if (typeof clearReplyState === 'function') clearReplyState('chat');
+            saveState(); renderChatMessages(); renderAll(); showToast('تم إرسال التسجيل الصوتي ✓');
+          } else if (voiceRec.scope === 'group' && activeGroupId) {
+            const g = state.groups.find(x => x.id === activeGroupId);
+            if (g) {
+              g.messages = g.messages || [];
+              g.messages.push({ id: 'gm_' + Date.now(), fromId: currentUserId, type: 'audio', mediaData: dataUrl, replyTo: rep || undefined, createdAt: Date.now() });
+              if (typeof clearReplyState === 'function') clearReplyState('group');
+              saveState(); renderGroupMessages(); showToast('تم إرسال التسجيل الصوتي إلى القروب ✓');
+            }
+          }
+          voiceRec = { scope: null, recorder: null, chunks: [], stream: null, timer: null, secs: 0 };
+        };
+        reader.readAsDataURL(blob);
+      };
+      recorder.start();
+      if (btn) btn.classList.add('is-rec');
+      if (pill) { pill.textContent = '● 00:00'; pill.classList.add('is-active'); }
+      voiceRec.timer = setInterval(() => {
+        voiceRec.secs++;
+        const mm = String(Math.floor(voiceRec.secs / 60)).padStart(2, '0');
+        const ss = String(voiceRec.secs % 60).padStart(2, '0');
+        if (pill) pill.textContent = `● ${mm}:${ss}`;
+      }, 1000);
+      showToast('جاري التسجيل... اضغط 🎙️ للإرسال');
+    } catch (err) {
+      showToast('تعذر فتح الميكروفون — تأكد من الصلاحيات ورابط HTTPS أو APK.');
+    }
+  };
+
+  // Clean Front/Back Camera & Video Capture Modal
+  let cap = { scope: null, mode: 'photo', facing: 'environment', stream: null, recorder: null, chunks: [], recording: false };
+  window.openMediaCaptureModal = async function(scope, mode) {
+    cap.scope = scope;
+    cap.mode = mode === 'video' ? 'video' : 'photo';
+    cap.recording = false; cap.chunks = [];
+    document.getElementById('captureModalTitle').textContent = cap.mode === 'video' ? '🎥 تصوير فيديو' : '📷 تصوير كاميرا';
+    document.getElementById('captureSnapBtn').style.display = cap.mode === 'photo' ? 'inline-flex' : 'none';
+    document.getElementById('captureRecBtn').style.display = cap.mode === 'video' ? 'inline-flex' : 'none';
+    document.getElementById('captureRecBtn').textContent = '⏺️ بدء تصوير الفيديو';
+    const qSel = document.getElementById('captureQualitySelect');
+    if (qSel && state.settings.mediaQuality) qSel.value = state.settings.mediaQuality;
+    openModal('mediaCaptureModal');
+    await startCam();
+  };
+  window.switchCameraFacing = async function(facing) {
+    cap.facing = facing === 'user' ? 'user' : 'environment';
+    document.getElementById('camFacingBackBtn').className = cap.facing === 'environment' ? 'btn btn-primary' : 'btn btn-light';
+    document.getElementById('camFacingFrontBtn').className = cap.facing === 'user' ? 'btn btn-primary' : 'btn btn-light';
+    await startCam();
+  };
+  async function startCam() {
+    stopCam();
+    const statusEl = document.getElementById('captureStatusText');
+    const videoEl = document.getElementById('captureVideoPreview');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (statusEl) statusEl.textContent = 'الكاميرا غير مدعومة أو تتطلب رابط HTTPS / تطبيق APK.';
+      return;
+    }
+    try {
+      const q = document.getElementById('captureQualitySelect')?.value || 'hd';
+      const res = q === '4k' ? { width: { ideal: 3840 }, height: { ideal: 2160 } } : (q === 'hd' ? { width: { ideal: 1280 }, height: { ideal: 720 } } : { width: { ideal: 640 }, height: { ideal: 480 } });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: Object.assign({ facingMode: { ideal: cap.facing } }, res),
+        audio: cap.mode === 'video'
+      });
+      cap.stream = stream;
+      if (videoEl) { videoEl.srcObject = stream; videoEl.style.display = 'block'; }
+      if (statusEl) statusEl.textContent = `الكاميرا ${cap.facing === 'user' ? 'الأمامية' : 'الخلفية'} جاهزة`;
+    } catch (e) {
+      if (statusEl) statusEl.textContent = 'تعذر فتح الكاميرا — تأكد من الصلاحيات ورابط HTTPS أو APK.';
+    }
+  }
+  function stopCam() {
+    if (cap.recorder && cap.recording) { try { cap.recorder.stop(); } catch (e) {} }
+    if (cap.stream) { cap.stream.getTracks().forEach(t => t.stop()); cap.stream = null; }
+    cap.recording = false;
+  }
+  window.closeMediaCaptureModal = function() { stopCam(); closeModal('mediaCaptureModal'); };
+  function pushMedia(type, dataUrl, quality) {
+    const rep = typeof replyState !== 'undefined' ? replyState[cap.scope] : null;
+    if (cap.scope === 'chat' && activeChatUserId) {
+      state.messages.push({ id: 'm_' + Date.now(), fromId: currentUserId, toId: activeChatUserId, type, mediaData: dataUrl, quality, text: '', replyTo: rep || undefined, createdAt: Date.now() });
+      if (typeof clearReplyState === 'function') clearReplyState('chat');
+      saveState(); renderChatMessages(); renderAll(); showToast(type === 'video' ? 'تم إرسال الفيديو ✓' : 'تم إرسال الصورة ✓');
+    } else if (cap.scope === 'group' && activeGroupId) {
+      const g = state.groups.find(x => x.id === activeGroupId);
+      if (g) {
+        g.messages = g.messages || [];
+        g.messages.push({ id: 'gm_' + Date.now(), fromId: currentUserId, type, mediaData: dataUrl, quality, text: '', replyTo: rep || undefined, createdAt: Date.now() });
+        if (typeof clearReplyState === 'function') clearReplyState('group');
+        saveState(); renderGroupMessages(); showToast(type === 'video' ? 'تم إرسال الفيديو إلى القروب ✓' : 'تم إرسال الصورة إلى القروب ✓');
+      }
+    }
+  }
+  window.takePhotoFromCamera = function() {
+    const videoEl = document.getElementById('captureVideoPreview');
+    if (!videoEl || !cap.stream) return showToast('الكاميرا غير نشطة');
+    const q = document.getElementById('captureQualitySelect')?.value || 'hd';
+    const c = document.createElement('canvas');
+    c.width = videoEl.videoWidth || 1280; c.height = videoEl.videoHeight || 720;
+    c.getContext('2d').drawImage(videoEl, 0, 0, c.width, c.height);
+    pushMedia('image', c.toDataURL('image/jpeg', q === '4k' ? 0.92 : (q === 'hd' ? 0.82 : 0.65)), q);
+    closeMediaCaptureModal();
+  };
+  window.toggleVideoCapture = function() {
+    const btn = document.getElementById('captureRecBtn');
+    const statusEl = document.getElementById('captureStatusText');
+    if (!cap.recording) {
+      if (!cap.stream || typeof MediaRecorder === 'undefined') return showToast('تعذر بدء تصوير الفيديو');
+      const rec = new MediaRecorder(cap.stream);
+      cap.chunks = []; cap.recorder = rec;
+      rec.ondataavailable = e => { if (e.data && e.data.size > 0) cap.chunks.push(e.data); };
+      rec.onstop = () => {
+        const q = document.getElementById('captureQualitySelect')?.value || 'hd';
+        const blob = new Blob(cap.chunks, { type: rec.mimeType || 'video/webm' });
+        const reader = new FileReader();
+        reader.onload = () => { pushMedia('video', reader.result, q); closeMediaCaptureModal(); };
+        reader.readAsDataURL(blob);
+      };
+      rec.start(); cap.recording = true;
+      if (btn) btn.textContent = '⏹️ إيقاف وإرسال الفيديو';
+      if (statusEl) statusEl.textContent = 'جاري تصوير الفيديو...';
+    } else {
+      cap.recording = false;
+      if (btn) btn.textContent = '⏺️ بدء تصوير الفيديو';
+      try { cap.recorder.stop(); } catch (e) {}
+    }
+  };
+})();
+renderAll();
+
+</script>
 </body>
 </html>
